@@ -93,6 +93,7 @@ None of the three goes with higher spend on the latest order, which no definitio
 1. Open `dashboard/d2c_founder_dashboard.pbip` in Power BI Desktop.
 2. Go to **Transform data > Edit parameters** and set **DataFolder** to the full path of `results/dashboard\` on your machine.
 3. Click **Refresh**.
+4. The state map on page 3 needs Power BI's map visuals, which are off by default: **File > Options and settings > Options > Global > Security > Map and filled map visuals**, then reopen the file. The scatter chart beside it answers the same question without the map.
 
 Alternatively, run `python src/build_dashboard.py`, which writes your path in for you. The figures above are static versions of the four panels.
 

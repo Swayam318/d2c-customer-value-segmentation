@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "segments.segment",
-              "displayName": "segment",
-              "active": true
+              "displayName": "Segment"
             },
             {
               "field": {
@@ -90,6 +89,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

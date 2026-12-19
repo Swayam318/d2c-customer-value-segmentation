@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "tiers.value_tier",
-              "displayName": "value_tier",
+              "displayName": "Value tier",
               "active": true
             }
           ]

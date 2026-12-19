@@ -18,7 +18,7 @@ from d2c.config import RESULTS, ROOT
 NAME = "d2c_founder_dashboard"
 PLACEHOLDER = "C:\\path\\to\\d2c-customer-value-segmentation\\results\\dashboard\\"
 THEME = "CY26SU05"
-NAVY, BLUE, ORANGE = "#1F3A5F", "#257de0", "#f47230"
+NAVY, BLUE, ORANGE, GREY = "#1F3A5F", "#257de0", "#f47230", "#b4b4b4"
 
 # table: [(column, type, summarize, extra)] ; extra holds sortByColumn / dataCategory / format
 TABLES = {
@@ -122,6 +122,26 @@ def field(table, col, how=None, name=None):
     return out
 
 
+def plain(projection):
+    """A projection for a table, which takes no 'active' flag."""
+    return {k: v for k, v in projection.items() if k != "active"}
+
+
+def colour_of(table, col, value, colour):
+    """Fill every data point whose column equals value with one colour."""
+    match = {
+        "Comparison": {
+            "ComparisonKind": 0,
+            "Left": column(table, col),
+            "Right": {"Literal": {"Value": f"'{value}'"}},
+        }
+    }
+    return {
+        "properties": {"fill": {"solid": {"color": literal(f"'{colour}'")}}},
+        "selector": {"data": [{"scopeId": match}]},
+    }
+
+
 def literal(value):
     return {"expr": {"Literal": {"Value": value}}}
 
@@ -175,7 +195,10 @@ def header(page, text):
         objects={"fill": [{"properties": {"fillColor": {"solid": {"color": literal(f"'{NAVY}'")}}}}]},
     )
     band["visual"]["objects"]["shape"] = [{"properties": {"tileShape": literal("'rectangle'")}}]
-    return [band, textbox(f"{page}tt", (16, 10, 1000, 40), text, "16pt", True, "#FFFFFF")]
+    words = textbox(f"{page}tt", (16, 8, 1248, 40), text, "16pt", True, "#FFFFFF")
+    words["position"]["z"] = 1000  # above the band
+    words["visual"]["visualContainerObjects"] = {"background": [{"properties": {"show": literal("false")}}]}
+    return [band, words]
 
 
 def card(vid, pos, table, col, how, name):
@@ -204,7 +227,7 @@ def pages(m):
             "clusteredBarChart",
             (16, 175, 620, 420),
             {
-                "Category": [field("tiers", "value_tier")],
+                "Category": [field("tiers", "value_tier", name="Value tier")],
                 "Y": [field("tiers", "pct_of_revenue", 0, "Share of revenue (%)")],
             },
             objects={
@@ -218,7 +241,7 @@ def pages(m):
             "clusteredColumnChart",
             (650, 175, 610, 420),
             {
-                "Category": [field("tiers", "value_tier")],
+                "Category": [field("tiers", "value_tier", name="Value tier")],
                 "Y": [field("tiers", "pct_discounted", 1, "Discounted on latest order (%)")],
             },
             objects={
@@ -239,9 +262,13 @@ def pages(m):
                 "Category": [field("segments", "segment")],
                 "X": [field("segments", "promo_dependency_pct", 0, "Promo dependency (%)")],
                 "Y": [field("segments", "loyal_pct", 0, "Loyal: 38+ purchases (%)")],
-                "Size": [field("segments", "customers", 0, "Customers")],
             },
-            objects={"categoryLabels": [{"properties": {"show": literal("true")}}]},
+            objects={
+                "categoryLabels": [{"properties": {"show": literal("true")}}],
+                "categoryAxis": [{"properties": {"start": literal("0D"), "end": literal("110D")}}],
+                "valueAxis": [{"properties": {"start": literal("0D"), "end": literal("70D")}}],
+                "dataPoint": [{"properties": {"fill": {"solid": {"color": literal(f"'{BLUE}'")}}}}],
+            },
             container=title("Each dot is a segment: value tier and subscription"),
         ),
         visual(
@@ -250,12 +277,15 @@ def pages(m):
             (790, 70, 470, 330),
             {
                 "Values": [
-                    field("segments", "segment"),
+                    plain(field("segments", "segment", name="Segment")),
                     field("segments", "customers", 0, "Customers"),
                     field("segments", "promo_dependency_pct", 0, "Promo %"),
                     field("segments", "loyal_pct", 0, "Loyal %"),
                 ]
             },
+            objects={
+                "total": [{"properties": {"totals": literal("false")}}]
+            },  # summed percentages mean nothing
             container=title("Segments"),
         ),
         textbox(
@@ -275,10 +305,17 @@ def pages(m):
             "filledMap",
             (16, 70, 620, 420),
             {
-                "Category": [field("states", "state")],
-                "Y": [field("states", "avg_order", 1, "Average order ($)")],
+                "Category": [field("states", "state", name="State")],
+                "Series": [field("states", "outside_chance_range", name="Outside chance range")],
+                "Tooltips": [field("states", "avg_order", 1, "Average order ($)")],
             },
-            container=title("Average order by state"),
+            objects={
+                "dataPoint": [
+                    colour_of("states", "outside_chance_range", v, c)
+                    for v, c in (("Yes", ORANGE), ("No", GREY))
+                ]
+            },
+            container=title("Orange: average order outside the 95% chance range"),
         ),
         visual(
             "p3v2",
@@ -289,6 +326,7 @@ def pages(m):
                 "X": [field("states", "men_discounted_pct", 1, "Men discounted (%)")],
                 "Y": [field("states", "avg_order", 1, "Average order ($)")],
             },
+            objects={"categoryAxis": [{"properties": {"start": literal("40D"), "end": literal("80D")}}]},
             container=title("High spend, low discounting: top left would mean brand pull"),
         ),
         textbox(
@@ -310,8 +348,8 @@ def pages(m):
             "hundredPercentStackedBarChart",
             (16, 70, 820, 470),
             {
-                "Category": [field("category_history", "category")],
-                "Series": [field("category_history", "history")],
+                "Category": [field("category_history", "category", name="Category")],
+                "Series": [field("category_history", "history", name="Previous purchases")],
                 "Y": [field("category_history", "customers", 0, "Customers")],
             },
             objects={"labels": [{"properties": {"show": literal("true")}}]},

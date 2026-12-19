@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "category_history.category",
-              "displayName": "category",
+              "displayName": "Category",
               "active": true
             }
           ]
@@ -46,7 +46,7 @@
                 }
               },
               "queryRef": "category_history.history",
-              "displayName": "history",
+              "displayName": "Previous purchases",
               "active": true
             }
           ]
