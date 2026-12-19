@@ -1,38 +1,42 @@
 grouping,measure,spread,chance_spread,p,p_adjusted
-season,order amount,1.2701,0.5855,0.013,0.3051
-region,share loyal,0.0227,0.0107,0.0165,0.3051
-gender,previous purchases,0.5182,0.1514,0.028,0.3452
-state,share loyal,0.0569,0.0489,0.054,0.4216
-subscriber,previous purchases,0.4458,0.1493,0.057,0.4216
-state,order amount,2.9894,2.6443,0.1034,0.6256
-region,previous purchases,0.5528,0.3612,0.1274,0.6256
-size,share loyal,0.0161,0.0107,0.1434,0.6256
-region,order amount,0.8467,0.5817,0.1609,0.6256
-shipping,share loyal,0.0197,0.0147,0.1839,0.6256
-shipping,previous purchases,0.6284,0.4954,0.1929,0.6256
-size,order amount,0.8297,0.5946,0.2029,0.6256
-category,order amount,0.7919,0.5829,0.2354,0.6699
-region,discount use (men),0.0186,0.0142,0.2559,0.6762
-age_band,previous purchases,0.4549,0.3609,0.2789,0.6879
-state,previous purchases,1.7036,1.6136,0.3013,0.6969
-shipping,order amount,0.8991,0.797,0.3513,0.7435
-category,share loyal,0.0123,0.0108,0.3728,0.7435
-gender,order amount,0.3326,0.2561,0.3818,0.7435
-gender,share loyal,0.0051,0.0046,0.4708,0.8147
-season,previous purchases,0.3633,0.3529,0.4763,0.8147
-payment,discount use (men),0.0187,0.0195,0.5507,0.8147
-season,discount use (men),0.0127,0.0143,0.6007,0.8147
-payment,share loyal,0.0135,0.0146,0.6022,0.8147
-size,previous purchases,0.3087,0.349,0.6087,0.8147
-age_band,share loyal,0.0093,0.0109,0.6422,0.8147
-category,discount use (men),0.0122,0.0145,0.6492,0.8147
-subscriber,order amount,0.1657,0.2538,0.6597,0.8147
-size,discount use (men),0.0116,0.0144,0.6697,0.8147
-shipping,discount use (men),0.0166,0.0195,0.6712,0.8147
-season,share loyal,0.0087,0.0109,0.6832,0.8147
-category,previous purchases,0.2646,0.3584,0.7281,0.8147
-payment,previous purchases,0.3875,0.4873,0.7386,0.8147
-payment,order amount,0.6231,0.8071,0.7486,0.8147
-state,discount use (men),0.0585,0.0652,0.8551,0.9039
-age_band,order amount,0.2752,0.5888,0.921,0.9466
+season,order amount,1.2701,0.5855,0.013,0.3381
+region,share loyal,0.0227,0.0107,0.0165,0.3381
+gender,previous purchases,0.5182,0.1514,0.028,0.3825
+state,share loyal,0.0569,0.0489,0.054,0.4672
+subscriber,previous purchases,0.4458,0.1493,0.057,0.4672
+state,order amount,2.9894,2.6443,0.1034,0.6399
+region,previous purchases,0.5528,0.3612,0.1274,0.6399
+size,share loyal,0.0161,0.0107,0.1434,0.6399
+discount,previous purchases,0.34,0.1507,0.1454,0.6399
+region,order amount,0.8467,0.5817,0.1609,0.6399
+shipping,share loyal,0.0197,0.0147,0.1839,0.6399
+shipping,previous purchases,0.6284,0.4954,0.1929,0.6399
+size,order amount,0.8297,0.5946,0.2029,0.6399
+category,order amount,0.7919,0.5829,0.2354,0.6621
+region,discount use (men),0.0186,0.0142,0.2559,0.6621
+discount,order amount,0.4215,0.2568,0.2584,0.6621
+age_band,previous purchases,0.4549,0.3609,0.2789,0.6725
+state,previous purchases,1.7036,1.6136,0.3013,0.6864
+shipping,order amount,0.8991,0.797,0.3513,0.7116
+discount,share loyal,0.0067,0.0046,0.3518,0.7116
+category,share loyal,0.0123,0.0108,0.3728,0.7116
+gender,order amount,0.3326,0.2561,0.3818,0.7116
+gender,share loyal,0.0051,0.0046,0.4708,0.8136
+season,previous purchases,0.3633,0.3529,0.4763,0.8136
+payment,discount use (men),0.0187,0.0195,0.5507,0.8238
+season,discount use (men),0.0127,0.0143,0.6007,0.8238
+payment,share loyal,0.0135,0.0146,0.6022,0.8238
+size,previous purchases,0.3087,0.349,0.6087,0.8238
+age_band,share loyal,0.0093,0.0109,0.6422,0.8238
+category,discount use (men),0.0122,0.0145,0.6492,0.8238
+subscriber,order amount,0.1657,0.2538,0.6597,0.8238
+size,discount use (men),0.0116,0.0144,0.6697,0.8238
+shipping,discount use (men),0.0166,0.0195,0.6712,0.8238
+season,share loyal,0.0087,0.0109,0.6832,0.8238
+category,previous purchases,0.2646,0.3584,0.7281,0.8296
+payment,previous purchases,0.3875,0.4873,0.7386,0.8296
+payment,order amount,0.6231,0.8071,0.7486,0.8296
+state,discount use (men),0.0585,0.0652,0.8551,0.9226
+age_band,order amount,0.2752,0.5888,0.921,0.9683
+subscriber,share loyal,0.0003,0.0049,0.966,0.9902
 age_band,discount use (men),0.0026,0.0142,0.994,0.994

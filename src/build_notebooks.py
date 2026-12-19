@@ -31,9 +31,12 @@ m = json.load(open("results/metrics.json"))
 EXPLORE = [
     (
         "md",
-        "# 1. The data and the customer metrics\nWhat the table holds, what it cannot show, and the metrics built on it.",
+        "# 1. The data and the customer metrics\nWhat the table holds, what it cannot show, and the metrics built on it.\n\n**Practice dataset, almost certainly synthetic** (order sizes and purchase counts look evenly random and unrelated): the results show the method, not facts about a real brand.",
     ),
-    ("code", START + "print(d.shape)\nd.head(3).T"),
+    (
+        "code",
+        START + "print(d.shape)\nd.dtypes.to_frame('type')  # column types only: no customer rows are shown",
+    ),
     ("md", "## Audit\nFacts that limit what any analysis of this table can show."),
     ("code", "from d2c.data import audit\n\npd.Series(audit(d)).to_frame('value')"),
     ("code", "pd.crosstab(d['gender'], [d['subscriber'], d['discount']], margins=True)"),
@@ -65,7 +68,7 @@ EXPLORE = [
 SEGMENT = [
     (
         "md",
-        "# 2. Loyalty, segments and the playbook\nThree loyalty definitions tested, tiers against clusters, chance checks, and the numbers behind the playbook.",
+        "# 2. Loyalty, segments and the playbook\nThree loyalty definitions tested, tiers against clusters, chance checks, and the numbers behind the playbook.\n\n**Practice dataset, almost certainly synthetic** (order sizes and purchase counts look evenly random and unrelated): the results show the method, not facts about a real brand.",
     ),
     ("code", START),
     ("md", "## Three loyalty definitions"),
@@ -92,6 +95,14 @@ SEGMENT = [
         "code",
         "display(Image('results/figures/geography.png'))\nprint(m['geography']['states_outside_chance_range_avg_order'], m['geography']['states_outside_chance_range_men_discounted'])",
     ),
+    (
+        "md",
+        "## Discounted against full-price customers\nThe headline comparison, tested formally: gap, 95% bootstrap interval and permutation p, for everyone and for men alone (women were never discounted).",
+    ),
+    (
+        "code",
+        "pd.DataFrame({(k, who): v for k, g in m['discount_test'].items() for who, v in g.items()}).T.round(3)",
+    ),
     ("md", "## Promotions and the sunset test"),
     (
         "code",
@@ -99,7 +110,7 @@ SEGMENT = [
     ),
     (
         "code",
-        "{k: v for k, v in m['sunset'].items() if k not in ('discount_cost_by_depth', 'yearly_discount_cost_by_depth')}",
+        "m['sunset']['holdout']",
     ),
     (
         "md",

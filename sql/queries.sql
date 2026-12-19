@@ -1,4 +1,5 @@
 -- Segmentation queries for the brand's five key questions and the three scope questions.
+-- The data is a practice dataset, almost certainly synthetic: results illustrate the method.
 -- Table `customers`: one row per customer, cleaned, with the engineered features (src/d2c/features.py).
 -- Loyal means definition A: 38 or more previous purchases (column deep_history).
 -- Each query starts with "-- name: <file name>"; src/run_sql.py runs them and saves the results.
@@ -21,17 +22,16 @@ ORDER BY loyalty, latest_order;
 
 -- name: q2_value_tiers
 -- Key question 2 and scope 1: what separates high-value customers from low-value ones?
--- The tiers are built from order amount, history and cadence, so those three differ by design;
+-- The tiers are built from order amount and previous purchases, so those two differ by construction;
 -- the other columns show whether anything else comes with value.
 SELECT
     value_tier,
     COUNT(*) AS customers,
-    ROUND(SUM(amount), 0) AS revenue,
-    ROUND(100.0 * SUM(amount) / (SELECT SUM(amount) FROM customers), 1) AS pct_of_revenue,
+    ROUND(SUM(amount), 0) AS order_value,
+    ROUND(100.0 * SUM(amount) / (SELECT SUM(amount) FROM customers), 1) AS pct_of_order_value,
     ROUND(AVG(amount), 2) AS avg_order,
     ROUND(AVG(previous_purchases), 1) AS avg_previous_purchases,
     ROUND(AVG(orders_a_year), 1) AS avg_orders_a_year,
-    ROUND(AVG(estimated_yearly_spend), 0) AS avg_estimated_yearly_spend,
     ROUND(100.0 * AVG(discount), 1) AS pct_discounted,
     ROUND(100.0 * AVG(subscriber), 1) AS pct_subscribers,
     ROUND(AVG(age), 1) AS avg_age,
@@ -83,16 +83,17 @@ FROM customers
 GROUP BY region
 ORDER BY region;
 
--- name: q4_revenue_on_discount
--- Key question 4: how much revenue rides on discounts, segment by segment?
+-- name: q4_value_on_discount
+-- Key question 4: how much of the latest orders' value came with a discount, segment by segment?
+-- One latest order per customer: a snapshot of order value, not revenue over a period.
 SELECT
     value_tier,
     CASE WHEN deep_history = 1 THEN 'Loyal' ELSE 'Not yet loyal' END AS loyalty,
     COUNT(*) AS customers,
     SUM(discount) AS discounted_customers,
-    ROUND(SUM(CASE WHEN discount = 1 THEN amount ELSE 0 END), 0) AS discounted_revenue,
-    ROUND(SUM(amount), 0) AS revenue,
-    ROUND(100.0 * SUM(CASE WHEN discount = 1 THEN amount ELSE 0 END) / SUM(amount), 1) AS pct_revenue_discounted
+    ROUND(SUM(CASE WHEN discount = 1 THEN amount ELSE 0 END), 0) AS discounted_value,
+    ROUND(SUM(amount), 0) AS order_value,
+    ROUND(100.0 * SUM(CASE WHEN discount = 1 THEN amount ELSE 0 END) / SUM(amount), 1) AS pct_value_discounted
 FROM customers
 GROUP BY value_tier, loyalty
 ORDER BY CASE value_tier WHEN 'Top' THEN 1 WHEN 'High' THEN 2 WHEN 'Middle' THEN 3 ELSE 4 END, loyalty;

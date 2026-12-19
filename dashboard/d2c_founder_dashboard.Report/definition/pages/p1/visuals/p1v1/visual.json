@@ -7,7 +7,7 @@
     "z": 0,
     "height": 420,
     "width": 620,
-    "tabOrder": 5
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -44,14 +44,14 @@
                           "Entity": "tiers"
                         }
                       },
-                      "Property": "pct_of_revenue"
+                      "Property": "pct_of_order_value"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(tiers.pct_of_revenue)",
-              "displayName": "Share of revenue (%)"
+              "queryRef": "Sum(tiers.pct_of_order_value)",
+              "displayName": "Share of order value (%)"
             }
           ]
         }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of revenue by value tier (%)'"
+                  "Value": "'Share of the value of latest orders, by tier (%)'"
                 }
               }
             },

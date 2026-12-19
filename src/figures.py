@@ -36,13 +36,13 @@ def pyramid(sql):
     t = sql["q2_value_tiers"].set_index("value_tier").loc[TIER_ORDER]
     fig, ax = plt.subplots(figsize=(8, 3.4))
     for i, (tier, row) in enumerate(t.iterrows()):
-        width = row["pct_of_revenue"]
+        width = row["pct_of_order_value"]
         ax.barh(i, width, left=-width / 2, color=BLUE, height=0.82, edgecolor="white", linewidth=2)
         ax.text(-19, i, tier, ha="right", va="center", color=INK, fontsize=10, weight="bold")
         ax.text(
             19,
             i,
-            f"{int(row['customers']):,} customers, {row['pct_of_revenue']:.0f}% of revenue, ${row['avg_estimated_yearly_spend']:,.0f} a year each",
+            f"{int(row['customers']):,} customers, {row['pct_of_order_value']:.0f}% of the value, ${row['avg_order']:.0f} an order",
             va="center",
             color=SOFT,
             fontsize=9,
@@ -50,7 +50,11 @@ def pyramid(sql):
     ax.set_ylim(len(t) - 0.5, -0.5)
     ax.set_xlim(-24, 62)
     ax.axis("off")
-    ax.set_title("Customer pyramid: value tiers by share of revenue")
+    ax.set_title(
+        "Customer pyramid: share of the latest orders' value by tier\n"
+        "(tiers rank order amount and history, so higher tiers spend more by construction)",
+        fontsize=10,
+    )
     save(fig, "pyramid.png")
 
 
@@ -213,7 +217,7 @@ def clusters(out):
     ks = [int(k) for k in s["silhouette_by_k"]]
     ax.plot(ks, list(s["silhouette_by_k"].values()), marker="o", color=BLUE, lw=2, label="all inputs")
     ax.plot(
-        ks,
+        [int(k) for k in s["numbers_only"]["silhouette_by_k"]],
         list(s["numbers_only"]["silhouette_by_k"].values()),
         marker="o",
         color=ORANGE,
@@ -229,7 +233,11 @@ def clusters(out):
     )
     ax.set(xlabel="Number of K-Means clusters", ylabel="Silhouette")
     ax.legend(frameon=False, fontsize=8)
-    ax.set_title("K-Means finds no natural groups beyond the subscriber flag")
+    ax.set_title(
+        "K-Means: with yes/no columns the subscriber split dominates;\n"
+        "on the numbers alone it barely beats shuffled data",
+        fontsize=10,
+    )
     save(fig, "clusters.png")
 
 

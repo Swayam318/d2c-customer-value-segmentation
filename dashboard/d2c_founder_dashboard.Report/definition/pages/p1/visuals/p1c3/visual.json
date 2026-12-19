@@ -7,7 +7,7 @@
     "z": 0,
     "height": 90,
     "width": 610,
-    "tabOrder": 4
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "43% of revenue came on discounted orders.",
+                    "value": "43% of the latest orders' value came with a discount: the same as the 43% of customers discounted, as order sizes do not differ.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#191919",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Women never received a discount in this data.",
+                    "value": "One latest order per customer: a snapshot, not revenue over a period. Women never received a discount.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#191919",

@@ -3,11 +3,11 @@
   "name": "p1n",
   "position": {
     "x": 16,
-    "y": 610,
+    "y": 605,
     "z": 0,
-    "height": 90,
+    "height": 75,
     "width": 1244,
-    "tabOrder": 7
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How value is spread. Tiers rank customers by order amount, previous purchases and buying cadence together.",
+                    "value": "Tiers rank customers by order amount and previous purchases, so Top customers spend more by construction.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#191919",

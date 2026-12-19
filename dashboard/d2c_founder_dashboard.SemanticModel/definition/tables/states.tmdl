@@ -71,13 +71,21 @@ table states
 
 		annotation SummarizationSetBy = Automatic
 
+	column discount_use_outside_chance_range
+		dataType: string
+		lineageTag: b5f3eec3-a454-5da3-a250-d1f29a1926a0
+		summarizeBy: none
+		sourceColumn: discount_use_outside_chance_range
+
+		annotation SummarizationSetBy = Automatic
+
 	partition states = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "states.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "states.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"region", type text}, {"customers", Int64.Type}, {"avg_order", type number}, {"avg_order_after_chance", type number}, {"men_discounted_pct", type number}, {"men_discounted_after_chance_pct", type number}, {"outside_chance_range", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"region", type text}, {"customers", Int64.Type}, {"avg_order", type number}, {"avg_order_after_chance", type number}, {"men_discounted_pct", type number}, {"men_discounted_after_chance_pct", type number}, {"outside_chance_range", type text}, {"discount_use_outside_chance_range", type text}})
 				in
 				    #"Changed Type"
 

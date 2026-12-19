@@ -5,9 +5,9 @@
     "x": 16,
     "y": 505,
     "z": 0,
-    "height": 190,
+    "height": 175,
     "width": 1244,
-    "tabOrder": 4
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each state has 63 to 96 customers, so averages swing by chance. 4 of 50 states lie outside the 95% chance range for average order (Alaska, Arizona, Connecticut, Pennsylvania), against about 2.5 expected by luck; 1 for discount use. Allowing for chance, state averages shrink to $58-$62.",
+                    "value": "Each state has 63 to 96 customers, so averages swing by chance. 4 of 50 states lie outside the 95% chance range for average order (Alaska, Arizona, Connecticut, Pennsylvania), against about 2.5 expected by luck; 1 (Kansas) for discount use, not coloured on the map. Allowing for chance, state averages shrink to $58-$62. A typical state would need to differ by roughly $8 an order to be detected reliably, so smaller real differences could go unseen.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#191919",

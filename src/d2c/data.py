@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from scipy.stats import chisquare
 
 from .config import ORDERS_A_YEAR, RAW, REGION_OF
 
@@ -57,6 +58,14 @@ def load(path=RAW):
     return d.drop(columns="frequency")
 
 
+def uniform_p(x, low, high, bins=10):
+    """p-value of a chi-square test that whole numbers from low to high were drawn evenly."""
+    edges = np.linspace(low - 0.5, high + 0.5, bins + 1)
+    counts = np.histogram(x, bins=edges)[0]
+    widths = np.diff(np.ceil(edges))  # whole numbers in each bin
+    return float(chisquare(counts, len(x) * widths / widths.sum()).pvalue)
+
+
 def audit(d):
     """Facts about the data that limit what it can show."""
     women, subscribers = d["gender"].eq("Female"), d["subscriber"]
@@ -79,6 +88,18 @@ def audit(d):
         "previous_purchases_range": [int(d["previous_purchases"].min()), int(d["previous_purchases"].max())],
         "age_range": [int(d["age"].min()), int(d["age"].max())],
         "frequency_answers_merged": {"Bi-Weekly": "Fortnightly", "Every 3 Months": "Quarterly"},
+        "stated_weekly_but_5_or_fewer_previous": int(
+            (d["orders_a_year"].eq(52) & d["previous_purchases"].le(5)).sum()
+        ),
+        "stated_annually_but_40_or_more_previous": int(
+            (d["orders_a_year"].eq(1) & d["previous_purchases"].ge(40)).sum()
+        ),
+        "frequency_vs_history_correlation": float(
+            d[["orders_a_year", "previous_purchases"]].corr("spearman").iloc[0, 1]
+        ),
+        # Does each column look like it was drawn evenly from its range? (chi-square on equal-width bins)
+        "uniform_test_p_previous_purchases": uniform_p(d["previous_purchases"], 1, 50),
+        "uniform_test_p_amount": uniform_p(d["amount"], 20, 100),
         "largest_numeric_correlation": float(
             np.abs(
                 d[["age", "amount", "rating", "previous_purchases", "orders_a_year"]].corr("spearman")

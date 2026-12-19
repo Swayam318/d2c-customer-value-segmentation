@@ -1,37 +1,37 @@
 attribute,value,top_customers,pct_of_top,pct_of_rest
-age band,45-59,234,30.0,29.1
-age band,30-44,204,26.1,28.5
-age band,18-29,180,23.0,22.4
-age band,60-70,163,20.9,20.0
-category,Clothing,350,44.8,44.5
-category,Accessories,235,30.1,32.2
-category,Footwear,126,16.1,15.2
-category,Outerwear,70,9.0,8.1
-gender,Male,559,71.6,67.1
-gender,Female,222,28.4,32.9
-payment,Credit Card,144,18.4,16.9
-payment,Cash,138,17.7,17.1
-payment,PayPal,132,16.9,17.5
-payment,Debit Card,128,16.4,16.3
-payment,Venmo,127,16.3,16.3
-payment,Bank Transfer,112,14.3,16.0
-region,South,244,31.2,32.9
-region,West,224,28.7,25.5
-region,Midwest,185,23.7,24.1
-region,Northeast,128,16.4,17.5
-satisfaction,Satisfied,343,43.9,41.4
-satisfaction,Neutral,266,34.1,35.9
-satisfaction,Unhappy,164,21.0,21.7
-satisfaction,Unknown,8,1.0,0.9
-season,Winter,223,28.6,24.0
-season,Spring,194,24.8,25.8
-season,Fall,192,24.6,25.1
-season,Summer,172,22.0,25.1
-shipping,Standard,141,18.1,16.4
-shipping,Express,139,17.8,16.3
-shipping,Store Pickup,127,16.3,16.8
-shipping,2-Day Shipping,126,16.1,16.1
+age band,45-59,233,29.9,29.1
+age band,30-44,211,27.1,28.2
+age band,18-29,169,21.7,22.7
+age band,60-70,167,21.4,19.9
+category,Clothing,364,46.7,44.0
+category,Accessories,242,31.0,32.0
+category,Footwear,118,15.1,15.4
+category,Outerwear,56,7.2,8.6
+gender,Male,534,68.5,67.9
+gender,Female,246,31.5,32.1
+payment,Debit Card,139,17.8,15.9
+payment,PayPal,136,17.4,17.3
+payment,Credit Card,134,17.2,17.2
+payment,Cash,132,16.9,17.2
+payment,Venmo,128,16.4,16.2
+payment,Bank Transfer,111,14.2,16.1
+region,South,237,30.4,33.1
+region,West,231,29.6,25.2
+region,Midwest,195,25.0,23.8
+region,Northeast,117,15.0,17.9
+satisfaction,Satisfied,356,45.6,41.0
+satisfaction,Neutral,260,33.3,36.1
+satisfaction,Unhappy,155,19.9,22.0
+satisfaction,Unknown,9,1.2,0.9
+season,Winter,201,25.8,24.7
+season,Fall,200,25.6,24.8
+season,Spring,193,24.7,25.8
+season,Summer,186,23.8,24.6
+shipping,Express,146,18.7,16.0
+shipping,2-Day Shipping,134,17.2,15.8
+shipping,Store Pickup,130,16.7,16.7
+shipping,Standard,129,16.5,16.8
 shipping,Free Shipping,125,16.0,17.6
-shipping,Next Day Air,123,15.7,16.8
-subscription,Not subscribed,554,70.9,73.5
-subscription,Subscriber,227,29.1,26.5
+shipping,Next Day Air,116,14.9,17.1
+subscription,Not subscribed,574,73.6,72.9
+subscription,Subscriber,206,26.4,27.1

@@ -28,6 +28,9 @@ DEFINITIONS = {
     "C. Full-price regular": {
         "rule": f"{MEDIAN_HISTORY} or more previous purchases and no discount on the latest order",
         "uses": ["previous_purchases", "discount"],
+        # Discount is fixed by gender (women never) and subscription (subscribers always), so those
+        # two columns would predict the label by rule; leave them out too.
+        "leaks": ["subscriber", "gender"],
         "make": lambda d: (d["previous_purchases"] >= MEDIAN_HISTORY) & ~d["discount"],
     },
 }
@@ -81,20 +84,23 @@ def model(kind, numbers, labels):
     )
 
 
-def predictability(d, target, exclude, shuffles=100):
+def predictability(d, target, exclude, shuffles=100, tree_shuffles=40):
     """Cross-validated AUC of predicting `target` from the profile, leaving out the columns that
     define it. A shuffled-label null shows what chance alone gives."""
     numbers = [c for c in PROFILE_NUMBERS if c not in exclude]
     labels = [c for c in PROFILE_LABELS if c not in exclude]
     x = d[numbers + labels].copy()
-    x["rating"] = x["rating"].fillna(x["rating"].median()) if "rating" in x else None
+    if "rating" in x:
+        x["rating"] = x["rating"].fillna(x["rating"].median())
     x[labels] = x[labels].astype(str)
     y = np.asarray(target, int)
     folds = StratifiedKFold(5, shuffle=True, random_state=SEED)
-    out = {}
+    out = {"inputs": numbers + labels}
     for kind in ("logistic", "boosted trees"):
         p = cross_val_predict(model(kind, numbers, labels), x, y, cv=folds, method="predict_proba")[:, 1]
         out[kind] = float(roc_auc_score(y, p))
+    if not shuffles:
+        return out
     rng = np.random.default_rng(SEED)
     null = []
     for _ in range(shuffles):
@@ -106,7 +112,14 @@ def predictability(d, target, exclude, shuffles=100):
     null = np.array(null)
     out["chance_95th"] = float(np.quantile(null, 0.95))
     out["p_logistic"] = float((1 + (null >= out["logistic"]).sum()) / (1 + shuffles))
-    out["inputs"] = numbers + labels
+    # The trees get their own (smaller, slower to fit) shuffled-label null.
+    tree_null = []
+    for _ in range(tree_shuffles):
+        z = rng.permutation(y)
+        p = cross_val_predict(model("boosted trees", numbers, labels), x, z, cv=folds, method="predict_proba")
+        tree_null.append(roc_auc_score(z, p[:, 1]))
+    out["chance_95th_trees"] = float(np.quantile(tree_null, 0.95))
+    out["p_trees"] = float((1 + (np.array(tree_null) >= out["boosted trees"]).sum()) / (1 + tree_shuffles))
     return out
 
 
@@ -125,8 +138,14 @@ def compare_definitions(d, shuffles=100):
             "order_amount_correlation": float(np.corrcoef(flag, spend)[0, 1]),
             "share_women": float(d.loc[flag, "gender"].eq("Female").mean()),
             "share_discounted": float(d.loc[flag, "discount"].mean()),
-            "predictable_from_profile": predictability(d, flag, spec["uses"], shuffles),
+            "predictable_from_profile": predictability(
+                d, flag, spec["uses"] + spec.get("leaks", []), shuffles
+            ),
         }
+    # What C looks like if the columns that fix the discount are left in: the leak, for the record.
+    c = DEFINITIONS["C. Full-price regular"]
+    leaky = predictability(d, flags["C. Full-price regular"], c["uses"], shuffles=0, tree_shuffles=0)
+    out["C. Full-price regular"]["auc_with_subscriber_and_gender"] = leaky["logistic"]
     names = list(flags)
     out["agreement_kappa"] = {
         f"{a} vs {b}": float(cohen_kappa_score(flags[a], flags[b]))

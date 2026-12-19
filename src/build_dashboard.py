@@ -16,6 +16,10 @@ from pathlib import Path
 from d2c.config import RESULTS, ROOT
 
 NAME = "d2c_founder_dashboard"
+CAVEAT = (
+    "Practice dataset, almost certainly synthetic: order sizes and purchase counts look evenly random and unrelated. "
+    "The pages show the method; they are not evidence about a real brand."
+)
 PLACEHOLDER = "C:\\path\\to\\d2c-customer-value-segmentation\\results\\dashboard\\"
 THEME = "CY26SU05"
 NAVY, BLUE, ORANGE, GREY = "#1F3A5F", "#257de0", "#f47230", "#b4b4b4"
@@ -25,12 +29,11 @@ TABLES = {
     "tiers": [
         ("value_tier", "string", "none", {"sortByColumn": "tier_order"}),
         ("customers", "int64", "sum", {"formatString": "#,0"}),
-        ("revenue", "double", "sum", {"formatString": "\\$#,0"}),
-        ("pct_of_revenue", "double", "sum", {"formatString": "0.0"}),
+        ("order_value", "double", "sum", {"formatString": "\\$#,0"}),
+        ("pct_of_order_value", "double", "sum", {"formatString": "0.0"}),
         ("avg_order", "double", "average", {"formatString": "\\$#,0.00"}),
         ("avg_previous_purchases", "double", "average", {}),
         ("avg_orders_a_year", "double", "average", {}),
-        ("avg_estimated_yearly_spend", "double", "average", {"formatString": "\\$#,0"}),
         ("pct_discounted", "double", "average", {"formatString": "0.0"}),
         ("pct_subscribers", "double", "average", {}),
         ("avg_age", "double", "average", {}),
@@ -58,6 +61,7 @@ TABLES = {
         ("men_discounted_pct", "double", "average", {"formatString": "0.0"}),
         ("men_discounted_after_chance_pct", "double", "average", {"formatString": "0.0"}),
         ("outside_chance_range", "string", "none", {}),
+        ("discount_use_outside_chance_range", "string", "none", {}),
     ],
     "category_history": [
         ("category", "string", "none", {}),
@@ -198,7 +202,8 @@ def header(page, text):
     words = textbox(f"{page}tt", (16, 8, 1248, 40), text, "16pt", True, "#FFFFFF")
     words["position"]["z"] = 1000  # above the band
     words["visual"]["visualContainerObjects"] = {"background": [{"properties": {"show": literal("false")}}]}
-    return [band, words]
+    caveat = textbox(f"{page}cv", (16, 688, 1248, 28), CAVEAT, "9pt", color="#666666")
+    return [band, words, caveat]
 
 
 def card(vid, pos, table, col, how, name):
@@ -208,18 +213,20 @@ def card(vid, pos, table, col, how, name):
 def pages(m):
     g, promo = m["geography"], m["promo"]
     tiers_note = (
-        "How value is spread. Tiers rank customers by order amount, previous purchases and buying cadence together.\n"
+        "Tiers rank customers by order amount and previous purchases, so Top customers spend more by construction.\n"
         f"Discount use is about the same in every tier ({min(t['pct_discounted'] for t in m['value_tiers']):.0f}% to "
         f"{max(t['pct_discounted'] for t in m['value_tiers']):.0f}%), so discounts are not concentrated on the best customers."
     )
     p1 = [
         *header("p1", "1. Customer pyramid: how value is spread across customers"),
         card("p1c1", (16, 70, 300, 90), "tiers", "customers", 0, "Customers"),
-        card("p1c2", (330, 70, 300, 90), "tiers", "revenue", 0, "Revenue (latest orders)"),
+        card("p1c2", (330, 70, 300, 90), "tiers", "order_value", 0, "Value of latest orders"),
         textbox(
             "p1c3",
             (650, 70, 610, 90),
-            f"{promo['discounted_share']:.0%} of revenue came on discounted orders.\nWomen never received a discount in this data.",
+            f"{promo['discounted_share']:.0%} of the latest orders' value came with a discount: the same as the "
+            f"{promo['share_of_customers_discounted']:.0%} of customers discounted, as order sizes do not differ.\n"
+            "One latest order per customer: a snapshot, not revenue over a period. Women never received a discount.",
             "12pt",
         ),
         visual(
@@ -228,13 +235,13 @@ def pages(m):
             (16, 175, 620, 420),
             {
                 "Category": [field("tiers", "value_tier", name="Value tier")],
-                "Y": [field("tiers", "pct_of_revenue", 0, "Share of revenue (%)")],
+                "Y": [field("tiers", "pct_of_order_value", 0, "Share of order value (%)")],
             },
             objects={
                 "dataPoint": [{"properties": {"fill": {"solid": {"color": literal(f"'{BLUE}'")}}}}],
                 "labels": [{"properties": {"show": literal("true")}}],
             },
-            container=title("Share of revenue by value tier (%)"),
+            container=title("Share of the value of latest orders, by tier (%)"),
         ),
         visual(
             "p1v2",
@@ -250,7 +257,7 @@ def pages(m):
             },
             container=title("Promo dependency by tier (%)"),
         ),
-        textbox("p1n", (16, 610, 1244, 90), tiers_note, "10pt"),
+        textbox("p1n", (16, 605, 1244, 75), tiers_note, "10pt"),
     ]
     p2 = [
         *header("p2", "2. Promo dependency against loyalty, by segment"),
@@ -331,12 +338,14 @@ def pages(m):
         ),
         textbox(
             "p3n",
-            (16, 505, 1244, 190),
+            (16, 505, 1244, 175),
             f"Each state has {g['customers_per_state'][0]} to {g['customers_per_state'][1]} customers, so averages swing by chance. "
             f"{len(g['states_outside_chance_range_avg_order'])} of 50 states lie outside the 95% chance range for average order "
             f"({', '.join(g['states_outside_chance_range_avg_order'])}), against about {g['states_expected_outside_by_luck']:.1f} expected by luck; "
-            f"{len(g['states_outside_chance_range_men_discounted'])} for discount use. "
-            f"Allowing for chance, state averages shrink to ${g['shrunk_range_avg_order'][0]:.0f}-${g['shrunk_range_avg_order'][1]:.0f}.\n"
+            f"{len(g['states_outside_chance_range_men_discounted'])} ({', '.join(g['states_outside_chance_range_men_discounted'])}) for discount use, not coloured on the map. "
+            f"Allowing for chance, state averages shrink to ${g['shrunk_range_avg_order'][0]:.0f}-${g['shrunk_range_avg_order'][1]:.0f}. "
+            f"A typical state would need to differ by roughly ${g['detectable_gap_avg_order_one_state']:.0f} an order to be detected reliably, "
+            "so smaller real differences could go unseen.\n"
             "No state shows brand pull that chance cannot explain. Treat any state as a test market, not a proven one.",
             "10pt",
         ),

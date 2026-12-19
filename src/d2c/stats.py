@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 from .config import SEED
 
@@ -52,3 +53,27 @@ def shrink(mean, n, overall, between_var, within_var):
     """Pull small groups towards the overall mean (empirical Bayes), so that chance highs fade."""
     weight = between_var / (between_var + within_var / n)
     return overall + weight * (mean - overall)
+
+
+def wilson(share, n, z=1.96):
+    """95% Wilson interval for a share: stays inside 0-1 and behaves at small shares."""
+    share, n = np.asarray(share, float), np.asarray(n, float)
+    centre = (share + z**2 / (2 * n)) / (1 + z**2 / n)
+    half = z * np.sqrt(share * (1 - share) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return centre - half, centre + half
+
+
+def gap_interval(a, b, draws=2000, seed=SEED):
+    """Difference in means a - b with a 95% bootstrap interval."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    rng = np.random.default_rng(seed)
+    boot = [rng.choice(a, len(a)).mean() - rng.choice(b, len(b)).mean() for _ in range(draws)]
+    low, high = np.quantile(boot, [0.025, 0.975])
+    return {"gap": float(a.mean() - b.mean()), "low": float(low), "high": float(high)}
+
+
+def detectable_gap(sd, n1, n2, alpha=0.05, power=0.8):
+    """Smallest difference in means between groups of n1 and n2 that a two-sided test at `alpha`
+    finds with the given power. Anything smaller can go unseen, so 'not significant' is not 'none'."""
+    z = norm.ppf(1 - alpha / 2) + norm.ppf(power)
+    return float(z * sd * np.sqrt(1 / n1 + 1 / n2))

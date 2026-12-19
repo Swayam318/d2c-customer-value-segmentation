@@ -19,21 +19,21 @@ table tiers
 
 		annotation SummarizationSetBy = Automatic
 
-	column revenue
+	column order_value
 		dataType: double
 		formatString: \$#,0
-		lineageTag: 53b19df1-2de8-5b6c-85af-24086db06376
+		lineageTag: 823bb186-4003-5b89-80aa-64cd23f94333
 		summarizeBy: sum
-		sourceColumn: revenue
+		sourceColumn: order_value
 
 		annotation SummarizationSetBy = Automatic
 
-	column pct_of_revenue
+	column pct_of_order_value
 		dataType: double
 		formatString: 0.0
-		lineageTag: 0ec8b6cc-e546-5afa-ae94-4553a5036c06
+		lineageTag: 2f95fbfe-7d81-5e8e-8f13-abe563cf55e5
 		summarizeBy: sum
-		sourceColumn: pct_of_revenue
+		sourceColumn: pct_of_order_value
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,15 +59,6 @@ table tiers
 		lineageTag: a39207cd-4ea7-5876-876e-454947fd32e3
 		summarizeBy: average
 		sourceColumn: avg_orders_a_year
-
-		annotation SummarizationSetBy = Automatic
-
-	column avg_estimated_yearly_spend
-		dataType: double
-		formatString: \$#,0
-		lineageTag: a7bc663d-0a11-52b1-8dce-202dd8a1060e
-		summarizeBy: average
-		sourceColumn: avg_estimated_yearly_spend
 
 		annotation SummarizationSetBy = Automatic
 
@@ -125,9 +116,9 @@ table tiers
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "tiers.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "tiers.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"value_tier", type text}, {"customers", Int64.Type}, {"revenue", type number}, {"pct_of_revenue", type number}, {"avg_order", type number}, {"avg_previous_purchases", type number}, {"avg_orders_a_year", type number}, {"avg_estimated_yearly_spend", type number}, {"pct_discounted", type number}, {"pct_subscribers", type number}, {"avg_age", type number}, {"pct_satisfied", type number}, {"tier_order", Int64.Type}, {"pct_loyal", type number}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"value_tier", type text}, {"customers", Int64.Type}, {"order_value", type number}, {"pct_of_order_value", type number}, {"avg_order", type number}, {"avg_previous_purchases", type number}, {"avg_orders_a_year", type number}, {"pct_discounted", type number}, {"pct_subscribers", type number}, {"avg_age", type number}, {"pct_satisfied", type number}, {"tier_order", Int64.Type}, {"pct_loyal", type number}})
 				in
 				    #"Changed Type"
 

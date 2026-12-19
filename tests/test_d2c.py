@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -11,8 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from d2c.config import RAW, RESULTS
 from d2c.data import NAMES, load
 from d2c.features import add_features, tiers
-from d2c.promo import break_even_loss, sample_size
-from d2c.stats import bh, permutation_test
+from d2c.loyalty import DEFINITIONS, predictability
+from d2c.promo import break_even_loss, noninferiority_size, sample_size, smallest_margin
+from d2c.segments import weight_sensitivity
+from d2c.stats import bh, detectable_gap, gap_interval, permutation_test, wilson
 
 needs_data = pytest.mark.skipif(not RAW.exists(), reason="data not downloaded")
 
@@ -84,7 +87,9 @@ def test_tiers_have_the_stated_sizes():
 
 def test_features(made_up):
     d = add_features(load(made_up))
-    assert (d["estimated_yearly_spend"] == d["amount"] * d["orders_a_year"]).all()
+    assert "estimated_yearly_spend" not in d  # dropped: stated frequency contradicts history
+    top = d["value_tier"] == "Top"
+    assert d.loc[top, "amount"].mean() > d.loc[~top, "amount"].mean()  # by construction
     assert (d.loc[d["rating"].isna(), "satisfaction"] == "Unknown").all()
     assert (
         d.loc[d["value_tier"] == "Top", "value_score"].min()
@@ -123,7 +128,7 @@ def test_sql_agrees_with_pandas():
     d = add_features(load())
     q2 = pd.read_csv(RESULTS / "sql" / "q2_value_tiers.csv").set_index("value_tier")
     by = d.groupby("value_tier")
-    assert np.allclose(q2["revenue"], by["amount"].sum().loc[q2.index])
+    assert np.allclose(q2["order_value"], by["amount"].sum().loc[q2.index])
     assert (q2["customers"] == by.size().loc[q2.index]).all()
     q1 = pd.read_csv(RESULTS / "sql" / "q1_loyal_vs_discount_buyers.csv")
     assert q1["customers"].sum() == len(d)
@@ -141,7 +146,7 @@ def test_saved_results_match_the_data():
     m = json.load(open(RESULTS / "metrics.json"))
     d = add_features(load())
     assert m["sunset"]["customers"] == int((d["deep_history"] & d["discount"]).sum())
-    assert m["promo"]["discounted_revenue"] == d.loc[d["discount"], "amount"].sum()
+    assert m["promo"]["discounted_value"] == d.loc[d["discount"], "amount"].sum()
     assert m["comparisons"]["count"] == len(pd.read_csv(RESULTS / "comparisons.csv"))
 
 
@@ -153,3 +158,53 @@ def test_published_dashboard_has_no_personal_path():
     assert "path\\to" in text and "Users" not in text
     for f in root.rglob("*.json"):
         json.loads(f.read_text(encoding="utf-8"))
+
+
+def test_wilson_interval():
+    low, high = wilson(0.5, 100)
+    assert low == pytest.approx(0.404, abs=0.002) and high == pytest.approx(0.596, abs=0.002)
+    low, high = wilson(0.01, 207)
+    assert 0 < low < 0.01 < high < 0.05  # never below zero, unlike the clipped normal interval
+
+
+def test_power_helpers():
+    assert noninferiority_size(0.5, 0.10) == 310  # (1.645 + 0.842)^2 * 0.5 / 0.01, rounded up
+    assert smallest_margin(0.5, 310) <= 0.10 < smallest_margin(0.5, 300)
+    assert detectable_gap(1, 100, 100) == pytest.approx(2.80 * np.sqrt(0.02), rel=1e-3)
+
+
+def test_gap_interval_covers_the_truth():
+    r = np.random.default_rng(1)
+    g = gap_interval(r.normal(1, 1, 2000), r.normal(0, 1, 2000))
+    assert g["low"] < 1 < g["high"] and g["high"] - g["low"] < 0.2
+
+
+def test_full_price_definition_leaves_out_the_columns_that_fix_the_discount(made_up):
+    d = add_features(load(made_up))
+    c = DEFINITIONS["C. Full-price regular"]
+    out = predictability(d, c["make"](d), c["uses"] + c["leaks"], shuffles=0)
+    assert not {"discount", "subscriber", "gender", "previous_purchases"} & set(out["inputs"])
+
+
+def test_weight_sensitivity_is_a_share(made_up):
+    w = weight_sensitivity(add_features(load(made_up)), draws=20)
+    assert 0 <= w["worst_5pct_kept"] <= w["median_kept"] <= 1
+
+
+@needs_data
+def test_saved_results_come_from_this_data_and_code():
+    m = json.load(open(RESULTS / "metrics.json"))
+    assert m["audit"]["data_sha256"] == hashlib.sha256(RAW.read_bytes()).hexdigest()
+    d = add_features(load())
+    saved = {t["value_tier"]: t["customers"] for t in m["value_tiers"]}
+    assert saved == d["value_tier"].value_counts().to_dict()  # tiers from the current score
+
+
+@needs_data
+def test_map_colours_only_the_average_order_test():
+    m = json.load(open(RESULTS / "metrics.json"))
+    st = pd.read_csv(RESULTS / "dashboard" / "states.csv")
+    coloured = sorted(st.loc[st["outside_chance_range"] == "Yes", "state"])
+    assert coloured == sorted(m["geography"]["states_outside_chance_range_avg_order"])
+    flagged = sorted(st.loc[st["discount_use_outside_chance_range"] == "Yes", "state"])
+    assert flagged == sorted(m["geography"]["states_outside_chance_range_men_discounted"])

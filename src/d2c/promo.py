@@ -1,4 +1,6 @@
-"""How much revenue rides on discounts, what they might cost, and how to test removing them."""
+"""How much of the latest orders' value came with a discount, what discounts might cost, and how to
+test removing them. "Value" here is the sum of one latest order per customer, a snapshot, not
+revenue over a period."""
 
 import numpy as np
 from scipy.stats import norm
@@ -12,13 +14,15 @@ def discount_cost(discounted, depth):
     return discounted * depth / (1 - depth)
 
 
-def revenue(d):
+def order_value(d):
     total, discounted = d["amount"].sum(), d.loc[d["discount"], "amount"].sum()
     men = d["gender"].eq("Male")
     out = {
-        "total_revenue": float(total),
-        "discounted_revenue": float(discounted),
+        "total_value": float(total),
+        "discounted_value": float(discounted),
         "discounted_share": float(discounted / total),
+        # Order sizes are the same with and without a discount, so this matches the share of customers.
+        "share_of_customers_discounted": float(d["discount"].mean()),
         "average_order_discounted": float(d.loc[d["discount"], "amount"].mean()),
         "average_order_full_price": float(d.loc[~d["discount"], "amount"].mean()),
         "average_order_full_price_men": float(d.loc[~d["discount"] & men, "amount"].mean()),
@@ -39,6 +43,19 @@ def break_even_loss(depth, margin):
     With list price L and gross margin m, a discounted order earns L * (m - depth) and a full-price
     order L * m, so keeping a share s of orders breaks even when s * m = m - depth."""
     return float(min(depth / margin, 1.0))
+
+
+def noninferiority_size(base, margin, alpha=0.05, power=0.8):
+    """Customers per group for a one-sided non-inferiority test: if ending the discount truly changes
+    nothing, show with the given power that the repeat rate fell by less than `margin`."""
+    z = norm.ppf(1 - alpha) + norm.ppf(power)
+    return int(np.ceil(z**2 * 2 * base * (1 - base) / margin**2))
+
+
+def smallest_margin(base, per_group, alpha=0.05, power=0.8):
+    """The tightest non-inferiority margin a test with `per_group` customers per group can establish."""
+    z = norm.ppf(1 - alpha) + norm.ppf(power)
+    return float(z * np.sqrt(2 * base * (1 - base) / per_group))
 
 
 def sample_size(base, drop, alpha=0.05, power=0.8):

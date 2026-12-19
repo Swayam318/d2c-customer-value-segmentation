@@ -19,7 +19,7 @@ def cluster_inputs(d, columns=CLUSTER_INPUTS):
     return StandardScaler().fit_transform(x.fillna(x.median()))
 
 
-def choose_k(x, ks=range(2, 9)):
+def choose_k(x, ks=range(2, 9)):  # numbers_only searches further, as its best k sat at the edge
     return {
         k: float(
             silhouette_score(
@@ -55,27 +55,30 @@ def uniform_silhouette(x, k):
 def weight_sensitivity(d, draws=200):
     """Draw random weights for the value score; how many of today's Top customers stay Top?"""
     base = tiers(value_score(d)) == "Top"
-    rng, kept = np.random.default_rng(SEED), []
-    for _ in range(draws):
-        w = rng.dirichlet([1, 1, 1])
-        again = tiers(value_score(d, w)) == "Top"
-        kept.append((base & again).sum() / base.sum())
-    kept = np.array(kept)
-    single = {
-        c: float((base & (tiers(value_score(d, w)) == "Top")).sum() / base.sum())
-        for c, w in (("amount only", (1, 0, 0)), ("history only", (0, 1, 0)), ("cadence only", (0, 0, 1)))
-    }
+
+    def kept(score):
+        return float((base & (tiers(score) == "Top")).sum() / base.sum())
+
+    rng = np.random.default_rng(SEED)
+    random = np.array([kept(value_score(d, rng.dirichlet([1, 1]))) for _ in range(draws)])
     return {
-        "median_kept": float(np.median(kept)),
-        "worst_5pct_kept": float(np.quantile(kept, 0.05)),
-        "single_part": single,
+        "median_kept": float(np.median(random)),
+        "worst_5pct_kept": float(np.quantile(random, 0.05)),
+        "single_part": {
+            "amount only": kept(value_score(d, (1, 0))),
+            "history only": kept(value_score(d, (0, 1))),
+        },
+        # Adding stated frequency as a third, equal part: how much it reshuffles the Top tier.
+        "with_stated_frequency_added": kept(
+            value_score(d, parts=["amount", "previous_purchases", "orders_a_year"])
+        ),
     }
 
 
 def numbers_only(d):
     """Without the yes/no columns, is there any grouping in the numbers themselves?"""
     x = cluster_inputs(d, NUMBERS_ONLY)
-    silhouettes = choose_k(x)
+    silhouettes = choose_k(x, range(2, 13))
     k = max(silhouettes, key=silhouettes.get)
     return {"silhouette_by_k": silhouettes, "best_k": k, "silhouette_shuffled_data": uniform_silhouette(x, k)}
 

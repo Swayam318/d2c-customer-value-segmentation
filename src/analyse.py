@@ -5,25 +5,35 @@ Every difference between groups is checked against chance: a permutation test fo
 comparison, then Benjamini-Hochberg across all of them, because with dozens of comparisons a
 few will look large by luck."""
 
+import hashlib
 import json
 
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
 
-from d2c.config import FIGURES, RESULTS
+from d2c.config import FIGURES, RAW, RESULTS
 from d2c.data import audit, load
 from d2c.features import METRICS, add_features
 from d2c.loyalty import DEFINITIONS, compare_definitions, signals_agree
-from d2c.promo import DEPTHS, MARGINS, break_even_loss, discount_cost, revenue, sample_size
+from d2c.promo import (
+    DEPTHS,
+    MARGINS,
+    break_even_loss,
+    discount_cost,
+    noninferiority_size,
+    order_value,
+    smallest_margin,
+)
 from d2c.segments import segment
-from d2c.stats import bh, group_table, shrink
+from d2c.stats import bh, detectable_gap, gap_interval, group_table, permutation_test, shrink, wilson
 from figures import draw_all
 from run_sql import build
 
 CHOSEN = "A. Purchase history"
 SHUFFLES = 200
 GROUPINGS = [
+    "discount",
     "category",
     "season",
     "state",
@@ -51,8 +61,6 @@ def all_comparisons(d):
     rows = []
     for g in GROUPINGS:
         for m, label in MEASURES.items():
-            if g == "subscriber" and m == "deep_history":
-                continue
             _, test = group_table(d, g, m)
             rows.append({"grouping": g, "measure": label, **test})
     men = d[d["gender"].eq("Male")]
@@ -76,7 +84,8 @@ def geography(d):
     between = max(s["avg_order"].var() - (within / s["customers"]).mean(), 1e-9)
     s["avg_order_shrunk"] = shrink(s["avg_order"], s["customers"], overall, between, within)
     p_all = men["discount"].mean()
-    between_p = max(s["men_discounted"].var() - (p_all * (1 - p_all) / s["men"]).mean(), 1e-9)
+    between_p_raw = s["men_discounted"].var() - (p_all * (1 - p_all) / s["men"]).mean()
+    between_p = max(between_p_raw, 1e-9)  # at or below zero: states vary no more than chance gives
     s["men_discounted_shrunk"] = shrink(s["men_discounted"], s["men"], p_all, between_p, p_all * (1 - p_all))
     # Brand pull: high spend and little discounting, raw and after shrinkage.
     s["pull_raw"] = s["avg_order"].rank(pct=True) + (1 - s["men_discounted"]).rank(pct=True)
@@ -101,6 +110,16 @@ def geography(d):
         "states_outside_chance_range_men_discounted": outside_disc,
         "states_expected_outside_by_luck": 0.05 * len(s),
         "customers_per_state": [int(s["customers"].min()), int(s["customers"].max())],
+        "between_state_variance_men_discounted_raw": float(between_p_raw),
+        "men_discounted_shrinkage_collapsed": bool(between_p_raw <= 0),
+        "men_per_state": [int(s["men"].min()), int(s["men"].max())],
+        # How far one typical state must sit from the rest for an 80%-power test to notice.
+        "detectable_gap_avg_order_one_state": detectable_gap(
+            sd_order, s["customers"].median(), len(d) - s["customers"].median()
+        ),
+        "detectable_gap_men_discounted_one_state": detectable_gap(
+            sd_disc, s["men"].median(), len(men) - s["men"].median()
+        ),
     }
 
 
@@ -124,10 +143,18 @@ def ideal_customer(d):
         p = chi2_contingency(table)[1]
         share = table.div(table.sum(), axis=1)
         gap = (share[True] - share[False]).abs()
+        v = gap.idxmax()
+        p1, p2, n1, n2 = share.loc[v, True], share.loc[v, False], top.sum(), (~top).sum()
+        se = np.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
         out[attr] = {
             "p": float(p),
             "largest_gap_points": float(100 * gap.max()),
-            "value_with_largest_gap": str(gap.idxmax()),
+            "value_with_largest_gap": str(v),
+            "largest_gap_interval_points": [
+                float(100 * (p1 - p2 - 1.96 * se)),
+                float(100 * (p1 - p2 + 1.96 * se)),
+            ],
+            "detectable_gap_points": float(100 * detectable_gap(np.sqrt(p2 * (1 - p2)), n1, n2)),
         }
     ps = bh([v["p"] for v in out.values()])
     for v, q in zip(out.values(), ps):
@@ -135,13 +162,15 @@ def ideal_customer(d):
     t, rest = d[top], d[~top]
     numbers = {
         c: {"top": float(t[c].mean()), "rest": float(rest[c].mean())}
-        for c in ["age", "amount", "previous_purchases", "orders_a_year", "estimated_yearly_spend", "rating"]
+        for c in ["age", "amount", "previous_purchases", "orders_a_year", "rating"]
     }
     return {
         "customers": int(top.sum()),
+        "by_construction": ["amount", "previous_purchases"],  # the tier is built from these two
+        "detectable_gap_points_at_50pct": float(100 * detectable_gap(0.5, top.sum(), (~top).sum())),
         "attributes": out,
         "numbers": numbers,
-        "share_of_revenue": float(t["amount"].sum() / d["amount"].sum()),
+        "share_of_order_value": float(t["amount"].sum() / d["amount"].sum()),
     }
 
 
@@ -154,32 +183,39 @@ def sunset_plan(d):
         "segment": "Loyal (38+ previous purchases) and discounted on the latest order",
         "customers": len(seg),
         "share_of_customers": len(seg) / len(d),
-        "revenue": float(revenue_seg),
-        "share_of_revenue": float(revenue_seg / d["amount"].sum()),
+        "order_value": float(revenue_seg),
+        "share_of_order_value": float(revenue_seg / d["amount"].sum()),
         "share_subscribers": float(seg["subscriber"].mean()),
         "avg_order": float(seg["amount"].mean()),
         "avg_order_other_discounted": float(other_discounted["amount"].mean()),
         "avg_orders_a_year": float(seg["orders_a_year"].mean()),
         "discount_cost_by_depth": {f"{x:.0%}": float(discount_cost(revenue_seg, x)) for x in DEPTHS},
-        "yearly_discount_cost_by_depth": {
-            f"{x:.0%}": float(discount_cost((seg["amount"] * seg["orders_a_year"]).sum(), x)) for x in DEPTHS
-        },
         "break_even_order_loss": {
             f"depth {x:.0%}, margin {m:.0%}": break_even_loss(x, m) for x in DEPTHS for m in MARGINS
         },
     }
-    half = len(seg) // 2
+    # One-sided non-inferiority: show that ending the discount cut repeat buying by less than a margin.
+    # The baseline repeat rate is unknown: 50% is a neutral planning value; the segment's stated
+    # frequencies imply more, but stated frequency contradicts purchase history (see the audit).
+    implied = float((1 - np.exp(-seg["orders_a_year"] / 4)).mean())  # P(at least one order in 90 days)
+    wider = d[d["discount"] & d["previous_purchases"].ge(25)]
+    half, wider_half = len(seg) // 2, len(wider) // 2
     out["holdout"] = {
+        "design": "one-sided non-inferiority, alpha 5%, power 80%, randomised within subscribers and non-subscribers",
         "customers_per_group": half,
+        "subscribers_per_group": int(seg["subscriber"].sum() // 2),
+        "baseline_planning": 0.5,
+        "baseline_implied_by_stated_frequency": implied,
+        "tightest_margin": {f"base {b:.0%}": smallest_margin(b, half) for b in (0.5, implied)},
         "needed_per_group": {
-            f"base {b:.0%}, drop {g:.0%}": sample_size(b, g) for b in (0.5, 0.7) for g in (0.05, 0.10, 0.15)
+            f"base {b:.0%}, margin {g:.0%}": noninferiority_size(b, g)
+            for b in (0.5, implied)
+            for g in (0.05, 0.10)
         },
+        "wider_segment": "discounted on the latest order and 25+ previous purchases (the median)",
+        "wider_customers": len(wider),
+        "wider_tightest_margin_at_50pct": smallest_margin(0.5, wider_half),
     }
-    # Smallest fall in a 50% repeat rate that half of the segment could detect.
-    drops = np.arange(0.01, 0.40, 0.005)
-    out["holdout"]["smallest_detectable_drop_at_50pct"] = float(
-        drops[[sample_size(0.5, g) <= half for g in drops].index(True)]
-    )
     return out
 
 
@@ -199,14 +235,14 @@ def dashboard_tables(d, states, sql):
     seg = g.agg(
         customers=("discount", "size"), promo=("discount", "mean"), loyal=("deep_history", "mean")
     ).reset_index()
-    half = 1.96 * np.sqrt(seg["loyal"] * (1 - seg["loyal"]) / seg["customers"])
+    low, high = wilson(seg["loyal"], seg["customers"])
     seg = seg.assign(
         segment=seg["value_tier"] + " / " + seg["group"],
         tier_order=seg["value_tier"].map(order),
         promo_dependency_pct=(100 * seg["promo"]).round(1),
         loyal_pct=(100 * seg["loyal"]).round(1),
-        loyal_low_pct=(100 * (seg["loyal"] - half)).clip(0).round(1),
-        loyal_high_pct=(100 * (seg["loyal"] + half)).round(1),
+        loyal_low_pct=(100 * low).round(1),
+        loyal_high_pct=(100 * high).round(1),
     ).drop(columns=["promo", "loyal"])
     seg.to_csv(folder / "segments.csv", index=False)
 
@@ -224,7 +260,9 @@ def dashboard_tables(d, states, sql):
             "avg_order_after_chance": st["avg_order_shrunk"].round(2),
             "men_discounted_pct": (100 * st["men_discounted"]).round(1),
             "men_discounted_after_chance_pct": (100 * st["men_discounted_shrunk"]).round(1),
-            "outside_chance_range": np.where(far_o | far_d, "Yes", "No"),
+            # One test per column; the map colours by the average-order test only.
+            "outside_chance_range": np.where(far_o, "Yes", "No"),
+            "discount_use_outside_chance_range": np.where(far_d, "Yes", "No"),
         }
     ).to_csv(folder / "states.csv", index=False)
 
@@ -260,8 +298,22 @@ def main():
         }
         for m in ["previous_purchases", "orders_a_year", "amount", "rating"]
     }
+    men = d[d["gender"].eq("Male")]
+    discount_test = {
+        m: {
+            who: {
+                **gap_interval(x.loc[x["discount"], m], x.loc[~x["discount"], m]),
+                "p": permutation_test(x[m], x["discount"])["p"],
+            }
+            for who, x in (("all", d), ("men", men))
+        }
+        for m in ["previous_purchases", "amount"]
+    }
+    audit_facts = audit(d)
+    audit_facts["data_sha256"] = hashlib.sha256(RAW.read_bytes()).hexdigest()
     out = {
-        "audit": audit(d),
+        "audit": audit_facts,
+        "discount_test": discount_test,
         "metrics_defined": {k: {"how": v[0], "why": v[1]} for k, v in METRICS.items()},
         "loyalty": {
             "definitions": {k: v["rule"] for k, v in DEFINITIONS.items()},
@@ -278,7 +330,7 @@ def main():
         "discounted_vs_full_price": discounted_vs_full,
         "value_tiers": sql["q2_value_tiers"].to_dict("records"),
         "segments": segments,
-        "promo": revenue(d),
+        "promo": order_value(d),
         "geography": geo,
         "ideal_customer": ideal_customer(d),
         "sunset": sunset_plan(d),

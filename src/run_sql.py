@@ -31,7 +31,6 @@ TABLE_COLUMNS = [
     "payment",
     "orders_a_year",
     "promo_dependency",
-    "estimated_yearly_spend",
     "value_score",
     "value_tier",
     "satisfaction",

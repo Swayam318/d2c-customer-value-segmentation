@@ -1,7 +1,7 @@
 {
  "audit": {
   "customers": 3900,
-  "columns": 26,
+  "columns": 25,
   "states": 50,
   "missing_ratings": 37,
   "discount_equals_promo_code": true,
@@ -29,7 +29,43 @@
    "Bi-Weekly": "Fortnightly",
    "Every 3 Months": "Quarterly"
   },
-  "largest_numeric_correlation": 0.040512827982805394
+  "stated_weekly_but_5_or_fewer_previous": 64,
+  "stated_annually_but_40_or_more_previous": 116,
+  "frequency_vs_history_correlation": 0.005236770813581486,
+  "uniform_test_p_previous_purchases": 0.5923637678568932,
+  "uniform_test_p_amount": 0.6496916702496799,
+  "largest_numeric_correlation": 0.040512827982805394,
+  "data_sha256": "d1f0b8e906cde9d909361ea28f08b0f33e74659ed4a42cd1d747fd9db2ffa701"
+ },
+ "discount_test": {
+  "previous_purchases": {
+   "all": {
+    "gap": 0.6867631212796468,
+    "low": -0.2630205881429858,
+    "high": 1.5725195890740575,
+    "p": 0.1454272863568216
+   },
+   "men": {
+    "gap": 0.0978652355396541,
+    "low": -1.0075664877757884,
+    "high": 1.2056225402504468,
+    "p": 0.872063968015992
+   }
+  },
+  "amount": {
+   "all": {
+    "gap": -0.8513845735387946,
+    "low": -2.2696434736214446,
+    "high": 0.7847783217734261,
+    "p": 0.25837081459270367
+   },
+   "men": {
+    "gap": -0.6993917710196769,
+    "low": -2.6981890280262353,
+    "high": 1.1582289803220032,
+    "p": 0.48075962018990503
+   }
+  }
  },
  "metrics_defined": {
   "promo_dependency": {
@@ -38,15 +74,11 @@
   },
   "orders_a_year": {
    "how": "Orders a year implied by the customer's stated purchase frequency.",
-   "why": "How often a customer comes back: the closest thing to retention without timestamps."
-  },
-  "estimated_yearly_spend": {
-   "how": "Latest order amount times orders a year.",
-   "why": "What a customer is worth per year, if the latest order is typical. An estimate: only one order is recorded."
+   "why": "How often a customer says they buy. Kept as a stated answer only: it does not agree with purchase history (see the audit), so it is used in no score and no money figure."
   },
   "value_score": {
-   "how": "Average percentile of order amount, previous purchases and orders a year (equal weights).",
-   "why": "One ranking of customers by worth, from spend, history and cadence together."
+   "how": "Average percentile of order amount and previous purchases (equal weights).",
+   "why": "One ranking of customers by worth, from what they spend and how often they have bought. Tiers built on it differ on these two columns by construction."
   },
   "value_tier": {
    "how": "Top 20%, High 30%, Middle 30%, Low 20% of the value score (equal scores share a tier).",
@@ -118,10 +150,6 @@
     "share_women": 0.3106212424849699,
     "share_discounted": 0.44288577154308617,
     "predictable_from_profile": {
-     "logistic": 0.5269988633365974,
-     "boosted trees": 0.5251353844836468,
-     "chance_95th": 0.5244883288285738,
-     "p_logistic": 0.04477611940298507,
      "inputs": [
       "age",
       "amount",
@@ -137,7 +165,13 @@
       "shipping",
       "subscriber",
       "discount"
-     ]
+     ],
+     "logistic": 0.5269988633365974,
+     "boosted trees": 0.5251353844836468,
+     "chance_95th": 0.5244883288285738,
+     "p_logistic": 0.04477611940298507,
+     "chance_95th_trees": 0.5184495196457698,
+     "p_trees": 0.024390243902439025
     }
    },
    "B. Buying cadence": {
@@ -149,10 +183,6 @@
     "share_women": 0.3246217331499312,
     "share_discounted": 0.4309949564419991,
     "predictable_from_profile": {
-     "logistic": 0.4880109806544916,
-     "boosted trees": 0.4984059006614585,
-     "chance_95th": 0.5196474177137738,
-     "p_logistic": 0.8059701492537313,
      "inputs": [
       "age",
       "amount",
@@ -168,7 +198,13 @@
       "shipping",
       "subscriber",
       "discount"
-     ]
+     ],
+     "logistic": 0.4880109806544916,
+     "boosted trees": 0.4984059006614585,
+     "chance_95th": 0.5196474177137738,
+     "p_logistic": 0.8059701492537313,
+     "chance_95th_trees": 0.517860734157896,
+     "p_trees": 0.5365853658536586
     }
    },
    "C. Full-price regular": {
@@ -180,26 +216,27 @@
     "share_women": 0.542031523642732,
     "share_discounted": 0.0,
     "predictable_from_profile": {
-     "logistic": 0.7430233207900849,
-     "boosted trees": 0.7410732541792131,
-     "chance_95th": 0.5167168523600822,
-     "p_logistic": 0.004975124378109453,
      "inputs": [
       "age",
       "amount",
       "rating",
       "orders_a_year",
-      "gender",
       "category",
       "season",
       "size",
       "color",
       "region",
       "payment",
-      "shipping",
-      "subscriber"
-     ]
-    }
+      "shipping"
+     ],
+     "logistic": 0.4975778153412014,
+     "boosted trees": 0.50609213255119,
+     "chance_95th": 0.5208698719471075,
+     "p_logistic": 0.5671641791044776,
+     "chance_95th_trees": 0.5177881110706125,
+     "p_trees": 0.2682926829268293
+    },
+    "auc_with_subscriber_and_gender": 0.7430233207900849
    },
    "agreement_kappa": {
     "A. Purchase history vs B. Buying cadence": -0.024348077720531824,
@@ -210,7 +247,7 @@
   "chosen": "A. Purchase history"
  },
  "comparisons": {
-  "count": 37,
+  "count": 41,
   "below_005_raw": 3,
   "below_005_adjusted": 0,
   "smallest": [
@@ -220,7 +257,7 @@
     "spread": 1.2701,
     "chance_spread": 0.5855,
     "p": 0.013,
-    "p_adjusted": 0.3051
+    "p_adjusted": 0.3381
    },
    {
     "grouping": "region",
@@ -228,7 +265,7 @@
     "spread": 0.0227,
     "chance_spread": 0.0107,
     "p": 0.0165,
-    "p_adjusted": 0.3051
+    "p_adjusted": 0.3381
    },
    {
     "grouping": "gender",
@@ -236,7 +273,7 @@
     "spread": 0.5182,
     "chance_spread": 0.1514,
     "p": 0.028,
-    "p_adjusted": 0.3452
+    "p_adjusted": 0.3825
    },
    {
     "grouping": "state",
@@ -244,7 +281,7 @@
     "spread": 0.0569,
     "chance_spread": 0.0489,
     "p": 0.054,
-    "p_adjusted": 0.4216
+    "p_adjusted": 0.4672
    },
    {
     "grouping": "subscriber",
@@ -252,7 +289,7 @@
     "spread": 0.4458,
     "chance_spread": 0.1493,
     "p": 0.057,
-    "p_adjusted": 0.4216
+    "p_adjusted": 0.4672
    },
    {
     "grouping": "state",
@@ -260,7 +297,7 @@
     "spread": 2.9894,
     "chance_spread": 2.6443,
     "p": 0.1034,
-    "p_adjusted": 0.6256
+    "p_adjusted": 0.6399
    },
    {
     "grouping": "region",
@@ -268,7 +305,7 @@
     "spread": 0.5528,
     "chance_spread": 0.3612,
     "p": 0.1274,
-    "p_adjusted": 0.6256
+    "p_adjusted": 0.6399
    },
    {
     "grouping": "size",
@@ -276,7 +313,7 @@
     "spread": 0.0161,
     "chance_spread": 0.0107,
     "p": 0.1434,
-    "p_adjusted": 0.6256
+    "p_adjusted": 0.6399
    }
   ]
  },
@@ -305,59 +342,55 @@
  "value_tiers": [
   {
    "value_tier": "Top",
-   "customers": 781,
-   "revenue": 61956.0,
-   "pct_of_revenue": 26.6,
-   "avg_order": 79.33,
-   "avg_previous_purchases": 37.4,
-   "avg_orders_a_year": 31.0,
-   "avg_estimated_yearly_spend": 2342.0,
-   "pct_discounted": 45.1,
-   "pct_subscribers": 29.1,
-   "avg_age": 44.5,
-   "pct_satisfied": 43.9
+   "customers": 780,
+   "order_value": 65153.0,
+   "pct_of_order_value": 28.0,
+   "avg_order": 83.53,
+   "avg_previous_purchases": 40.2,
+   "avg_orders_a_year": 17.6,
+   "pct_discounted": 42.4,
+   "pct_subscribers": 26.4,
+   "avg_age": 44.9,
+   "pct_satisfied": 45.6
   },
   {
    "value_tier": "High",
    "customers": 1169,
-   "revenue": 76660.0,
-   "pct_of_revenue": 32.9,
-   "avg_order": 65.58,
-   "avg_previous_purchases": 29.0,
-   "avg_orders_a_year": 19.9,
-   "avg_estimated_yearly_spend": 1170.0,
-   "pct_discounted": 41.0,
-   "pct_subscribers": 26.5,
-   "avg_age": 44.0,
-   "pct_satisfied": 41.7
+   "order_value": 77631.0,
+   "pct_of_order_value": 33.3,
+   "avg_order": 66.41,
+   "avg_previous_purchases": 29.5,
+   "avg_orders_a_year": 17.6,
+   "pct_discounted": 42.9,
+   "pct_subscribers": 27.6,
+   "avg_age": 43.6,
+   "pct_satisfied": 40.2
   },
   {
    "value_tier": "Middle",
-   "customers": 1171,
-   "revenue": 63140.0,
-   "pct_of_revenue": 27.1,
-   "avg_order": 53.92,
-   "avg_previous_purchases": 21.5,
-   "avg_orders_a_year": 13.6,
-   "avg_estimated_yearly_spend": 596.0,
-   "pct_discounted": 43.7,
-   "pct_subscribers": 26.4,
-   "avg_age": 44.0,
-   "pct_satisfied": 41.1
+   "customers": 1170,
+   "order_value": 62573.0,
+   "pct_of_order_value": 26.8,
+   "avg_order": 53.48,
+   "avg_previous_purchases": 20.8,
+   "avg_orders_a_year": 16.9,
+   "pct_discounted": 45.0,
+   "pct_subscribers": 28.0,
+   "avg_age": 44.4,
+   "pct_satisfied": 41.5
   },
   {
    "value_tier": "Low",
-   "customers": 779,
-   "revenue": 31325.0,
-   "pct_of_revenue": 13.4,
-   "avg_order": 40.21,
-   "avg_previous_purchases": 13.7,
-   "avg_orders_a_year": 6.1,
-   "avg_estimated_yearly_spend": 202.0,
-   "pct_discounted": 42.9,
-   "pct_subscribers": 26.6,
-   "avg_age": 43.8,
-   "pct_satisfied": 41.5
+   "customers": 781,
+   "order_value": 27724.0,
+   "pct_of_order_value": 11.9,
+   "avg_order": 35.5,
+   "avg_previous_purchases": 11.1,
+   "avg_orders_a_year": 18.1,
+   "pct_discounted": 40.7,
+   "pct_subscribers": 25.1,
+   "avg_age": 43.5,
+   "pct_satisfied": 41.4
   }
  ],
  "segments": {
@@ -373,7 +406,7 @@
   "chosen_k": 2,
   "silhouette_shuffled_data": 0.15306266571263558,
   "stability_ari": 0.7030294841953274,
-  "tiers_vs_clusters_ari": 0.0009902975510002925,
+  "tiers_vs_clusters_ari": -0.0017234935738337665,
   "cluster_sizes": [
    1053,
    2847
@@ -406,25 +439,30 @@
     "5": 0.17160378581919303,
     "6": 0.171380247720416,
     "7": 0.17238854903330483,
-    "8": 0.17794257503146121
+    "8": 0.17794257503146121,
+    "9": 0.18642965924633922,
+    "10": 0.19219403327195744,
+    "11": 0.1841094799550163,
+    "12": 0.17948695869640074
    },
-   "best_k": 8,
-   "silhouette_shuffled_data": 0.16684595217511514
+   "best_k": 10,
+   "silhouette_shuffled_data": 0.18168307336938724
   },
   "weights": {
-   "median_kept": 0.6952624839948783,
-   "worst_5pct_kept": 0.5480153649167734,
+   "median_kept": 0.7532051282051282,
+   "worst_5pct_kept": 0.5641025641025641,
    "single_part": {
-    "amount only": 0.47631241997439183,
-    "history only": 0.46350832266325226,
-    "cadence only": 0.3508322663252241
-   }
+    "amount only": 0.5371794871794872,
+    "history only": 0.5448717948717948
+   },
+   "with_stated_frequency_added": 0.6525641025641026
   }
  },
  "promo": {
-  "total_revenue": 233081.0,
-  "discounted_revenue": 99411.0,
+  "total_value": 233081.0,
+  "discounted_value": 99411.0,
   "discounted_share": 0.42650838120653334,
+  "share_of_customers_discounted": 0.43,
   "average_order_discounted": 59.27906976744186,
   "average_order_full_price": 60.130454340980656,
   "average_order_full_price_men": 59.97846153846154,
@@ -481,106 +519,165 @@
   "customers_per_state": [
    63,
    96
-  ]
+  ],
+  "between_state_variance_men_discounted_raw": -0.000681598236973292,
+  "men_discounted_shrinkage_collapsed": true,
+  "men_per_state": [
+   33,
+   66
+  ],
+  "detectable_gap_avg_order_one_state": 7.637816332565184,
+  "detectable_gap_men_discounted_one_state": 0.1883402965906661
  },
  "ideal_customer": {
-  "customers": 781,
+  "customers": 780,
+  "by_construction": [
+   "amount",
+   "previous_purchases"
+  ],
+  "detectable_gap_points_at_50pct": 5.6076583588006494,
   "attributes": {
    "gender": {
-    "p": 0.01867283291770285,
-    "largest_gap_points": 4.470062673983216,
+    "p": 0.7902116988027599,
+    "largest_gap_points": 0.5769230769230804,
     "value_with_largest_gap": "Female",
-    "p_adjusted": 0.18672832917702853
+    "largest_gap_interval_points": [
+     -4.226383974399456,
+     3.072537820553295
+    ],
+    "detectable_gap_points": 5.236652881728835,
+    "p_adjusted": 0.8228232868870002
    },
    "age_band": {
-    "p": 0.6315500121243844,
-    "largest_gap_points": 2.3503051595298583,
-    "value_with_largest_gap": "30-44",
-    "p_adjusted": 0.7171791624996318
+    "p": 0.696156522271106,
+    "largest_gap_points": 1.5064102564102566,
+    "value_with_largest_gap": "60-70",
+    "largest_gap_interval_points": [
+     -1.6951655875247071,
+     4.70798610034522
+    ],
+    "detectable_gap_points": 4.478018429303584,
+    "p_adjusted": 0.8228232868870002
    },
    "category": {
-    "p": 0.6159147029647378,
-    "largest_gap_points": 2.1322373015087823,
-    "value_with_largest_gap": "Accessories",
-    "p_adjusted": 0.7171791624996318
+    "p": 0.44012645061673006,
+    "largest_gap_points": 2.660256410256412,
+    "value_with_largest_gap": "Clothing",
+    "largest_gap_interval_points": [
+     -1.2502512938486052,
+     6.57076411436143
+    ],
+    "detectable_gap_points": 5.567223664589152,
+    "p_adjusted": 0.8228232868870002
    },
    "payment": {
-    "p": 0.8124122984261984,
-    "largest_gap_points": 1.6901901073877457,
-    "value_with_largest_gap": "Bank Transfer",
-    "p_adjusted": 0.8124122984261983
+    "p": 0.738349463312865,
+    "largest_gap_points": 1.8910256410256427,
+    "value_with_largest_gap": "Debit Card",
+    "largest_gap_interval_points": [
+     -1.085833080550369,
+     4.867884362601655
+    ],
+    "detectable_gap_points": 4.104254547898392,
+    "p_adjusted": 0.8228232868870002
    },
    "shipping": {
-    "p": 0.6454612462496686,
-    "largest_gap_points": 1.6287353665260103,
-    "value_with_largest_gap": "Free Shipping",
-    "p_adjusted": 0.7171791624996318
+    "p": 0.2864351365606314,
+    "largest_gap_points": 2.692307692307691,
+    "value_with_largest_gap": "Express",
+    "largest_gap_interval_points": [
+     -0.3326291692765996,
+     5.717244553891981
+    ],
+    "detectable_gap_points": 4.114268174329379,
+    "p_adjusted": 0.8228232868870002
    },
    "subscriber": {
-    "p": 0.1589274927384479,
-    "largest_gap_points": 2.5824538299193955,
+    "p": 0.7116067935365264,
+    "largest_gap_points": 0.7371794871794957,
     "value_with_largest_gap": "False",
-    "p_adjusted": 0.5297583091281596
+    "largest_gap_interval_points": [
+     -2.7279735589472267,
+     4.202332533306218
+    ],
+    "detectable_gap_points": 4.98767757981361,
+    "p_adjusted": 0.8228232868870002
    },
    "satisfaction": {
-    "p": 0.6169751807561963,
-    "largest_gap_points": 2.5265821516877063,
+    "p": 0.09406718998341937,
+    "largest_gap_points": 4.67948717948718,
     "value_with_largest_gap": "Satisfied",
-    "p_adjusted": 0.7171791624996318
+    "largest_gap_interval_points": [
+     0.7811725598816633,
+     8.577801799092697
+    ],
+    "detectable_gap_points": 5.515275207991042,
+    "p_adjusted": 0.4703359499170968
    },
    "region": {
-    "p": 0.3170428752032349,
-    "largest_gap_points": 3.224300772720501,
+    "p": 0.024560223676011707,
+    "largest_gap_points": 4.391025641025642,
     "value_with_largest_gap": "West",
-    "p_adjusted": 0.7171791624996318
+    "largest_gap_interval_points": [
+     0.8429735297352123,
+     7.939077752316072
+    ],
+    "detectable_gap_points": 4.870815551874056,
+    "p_adjusted": 0.24560223676011708
    },
    "season": {
-    "p": 0.04683954466204201,
-    "largest_gap_points": 4.571091476428596,
-    "value_with_largest_gap": "Winter",
-    "p_adjusted": 0.23419772331021005
+    "p": 0.8228232868870001,
+    "largest_gap_points": 1.0897435897435914,
+    "value_with_largest_gap": "Spring",
+    "largest_gap_interval_points": [
+     -4.485365935461027,
+     2.305878755973844
+    ],
+    "detectable_gap_points": 4.909148241074598,
+    "p_adjusted": 0.8228232868870002
    },
    "size": {
-    "p": 0.540507616539923,
-    "largest_gap_points": 2.6496968930666998,
-    "value_with_largest_gap": "M",
-    "p_adjusted": 0.7171791624996318
+    "p": 0.530174234950193,
+    "largest_gap_points": 2.179487179487183,
+    "value_with_largest_gap": "L",
+    "largest_gap_interval_points": [
+     -5.607131560171723,
+     1.2481572011973578
+    ],
+    "detectable_gap_points": 5.00416985081601,
+    "p_adjusted": 0.8228232868870002
    }
   },
   "numbers": {
    "age": {
-    "top": 44.50192061459667,
-    "rest": 43.959923052260336
+    "top": 44.87564102564102,
+    "rest": 43.86666666666667
    },
    "amount": {
-    "top": 79.32906530089629,
-    "rest": 54.865341455594745
+    "top": 83.52948717948718,
+    "rest": 53.823076923076925
    },
    "previous_purchases": {
-    "top": 37.37900128040973,
-    "rest": 22.33985251683232
+    "top": 40.16923076923077,
+    "rest": 21.647115384615386
    },
    "orders_a_year": {
-    "top": 30.959026888604352,
-    "rest": 14.093940365501764
-   },
-   "estimated_yearly_spend": {
-    "top": 2341.5441741357236,
-    "rest": 712.7550496954152
+    "top": 17.55897435897436,
+    "rest": 17.449358974358976
    },
    "rating": {
-    "top": 3.784605433376455,
-    "rest": 3.741423948220065
+    "top": 3.797924773022049,
+    "rest": 3.7381306597671413
    }
   },
-  "share_of_revenue": 0.2658131722448419
+  "share_of_order_value": 0.27952943397359714
  },
  "sunset": {
   "segment": "Loyal (38+ previous purchases) and discounted on the latest order",
   "customers": 442,
   "share_of_customers": 0.11333333333333333,
-  "revenue": 26537.0,
-  "share_of_revenue": 0.11385312402126299,
+  "order_value": 26537.0,
+  "share_of_order_value": 0.11385312402126299,
   "share_subscribers": 0.6108597285067874,
   "avg_order": 60.03846153846154,
   "avg_order_other_discounted": 59.00728744939271,
@@ -589,11 +686,6 @@
    "10%": 2948.5555555555557,
    "20%": 6634.25,
    "30%": 11373.0
-  },
-  "yearly_discount_cost_by_depth": {
-   "10%": 51444.88888888889,
-   "20%": 115751.0,
-   "30%": 198430.2857142857
   },
   "break_even_order_loss": {
    "depth 10%, margin 40%": 0.25,
@@ -604,16 +696,24 @@
    "depth 30%, margin 60%": 0.5
   },
   "holdout": {
+   "design": "one-sided non-inferiority, alpha 5%, power 80%, randomised within subscribers and non-subscribers",
    "customers_per_group": 221,
-   "needed_per_group": {
-    "base 50%, drop 5%": 1566,
-    "base 50%, drop 10%": 389,
-    "base 50%, drop 15%": 171,
-    "base 70%, drop 5%": 1378,
-    "base 70%, drop 10%": 358,
-    "base 70%, drop 15%": 164
+   "subscribers_per_group": 135,
+   "baseline_planning": 0.5,
+   "baseline_implied_by_stated_frequency": 0.7682469753084037,
+   "tightest_margin": {
+    "base 50%": 0.11826954825860117,
+    "base 77%": 0.09980816445549853
    },
-   "smallest_detectable_drop_at_50pct": 0.13499999999999998
+   "needed_per_group": {
+    "base 50%, margin 5%": 1237,
+    "base 50%, margin 10%": 310,
+    "base 77%, margin 5%": 881,
+    "base 77%, margin 10%": 221
+   },
+   "wider_segment": "discounted on the latest order and 25+ previous purchases (the median)",
+   "wider_customers": 872,
+   "wider_tightest_margin_at_50pct": 0.08420266366825938
   }
  }
 }

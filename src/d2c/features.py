@@ -12,15 +12,13 @@ METRICS = {
     ),
     "orders_a_year": (
         "Orders a year implied by the customer's stated purchase frequency.",
-        "How often a customer comes back: the closest thing to retention without timestamps.",
-    ),
-    "estimated_yearly_spend": (
-        "Latest order amount times orders a year.",
-        "What a customer is worth per year, if the latest order is typical. An estimate: only one order is recorded.",
+        "How often a customer says they buy. Kept as a stated answer only: it does not agree with purchase history "
+        "(see the audit), so it is used in no score and no money figure.",
     ),
     "value_score": (
-        "Average percentile of order amount, previous purchases and orders a year (equal weights).",
-        "One ranking of customers by worth, from spend, history and cadence together.",
+        "Average percentile of order amount and previous purchases (equal weights).",
+        "One ranking of customers by worth, from what they spend and how often they have bought. Tiers built on it "
+        "differ on these two columns by construction.",
     ),
     "value_tier": (
         "Top 20%, High 30%, Middle 30%, Low 20% of the value score (equal scores share a tier).",
@@ -35,16 +33,17 @@ METRICS = {
         "Customers who have already bought many times: the plainest sign of loyalty.",
     ),
 }
-VALUE_PARTS = ["amount", "previous_purchases", "orders_a_year"]
+VALUE_PARTS = ["amount", "previous_purchases"]  # stated frequency left out: it contradicts history
 
 
 def percentile(x):
     return pd.Series(x).rank(pct=True).to_numpy()
 
 
-def value_score(d, weights=(1, 1, 1)):
-    w = np.asarray(weights, float) / np.sum(weights)
-    return sum(wi * percentile(d[c]) for wi, c in zip(w, VALUE_PARTS))
+def value_score(d, weights=None, parts=VALUE_PARTS):
+    w = np.ones(len(parts)) if weights is None else np.asarray(weights, float)
+    w = w / w.sum()
+    return sum(wi * percentile(d[c]) for wi, c in zip(w, parts))
 
 
 def tiers(score):
@@ -67,7 +66,6 @@ def satisfaction(rating):
 def add_features(d):
     d = d.copy()
     d["promo_dependency"] = d["discount"].astype(int)
-    d["estimated_yearly_spend"] = d["amount"] * d["orders_a_year"]
     d["value_score"] = value_score(d)
     d["value_tier"] = tiers(d["value_score"])
     d["satisfaction"] = satisfaction(d["rating"])

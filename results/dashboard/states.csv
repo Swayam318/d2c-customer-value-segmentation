@@ -1,51 +1,51 @@
-state,region,customers,avg_order,avg_order_after_chance,men_discounted_pct,men_discounted_after_chance_pct,outside_chance_range
-Alabama,South,89,59.11,59.59,58.1,63.2,No
-Alaska,West,72,67.6,61.51,60.4,63.2,Yes
-Arizona,West,65,66.55,61.16,55.0,63.2,Yes
-Arkansas,South,79,61.11,60.09,68.5,63.2,No
-California,West,95,59.0,59.56,60.6,63.2,No
-Colorado,West,75,56.29,58.97,63.3,63.2,No
-Connecticut,Northeast,78,54.18,58.44,51.0,63.2,Yes
-Delaware,South,86,55.33,58.63,63.9,63.2,No
-Florida,South,68,55.85,58.93,64.6,63.2,No
-Georgia,South,79,58.8,59.53,65.3,63.2,No
-Hawaii,West,65,57.72,59.35,62.7,63.2,No
-Idaho,West,93,60.08,59.85,64.4,63.2,No
-Illinois,Midwest,92,61.05,60.11,59.7,63.2,No
-Indiana,Midwest,79,58.92,59.56,72.6,63.2,No
-Iowa,Midwest,69,60.88,60.01,69.2,63.2,No
-Kansas,Midwest,63,54.56,58.72,45.4,63.2,Yes
-Kentucky,South,79,55.72,58.8,69.4,63.2,No
-Louisiana,South,84,57.71,59.25,61.4,63.2,No
-Maine,Northeast,77,56.99,59.11,54.0,63.2,No
-Maryland,South,86,55.76,58.74,65.5,63.2,No
-Massachusetts,Northeast,72,60.89,60.01,62.5,63.2,No
-Michigan,Midwest,73,62.1,60.29,59.2,63.2,No
-Minnesota,Midwest,88,56.56,58.93,65.0,63.2,No
-Mississippi,South,80,61.04,60.07,69.1,63.2,No
-Missouri,Midwest,81,57.91,59.31,63.5,63.2,No
-Montana,West,96,60.25,59.9,62.1,63.2,No
-Nebraska,Midwest,87,59.45,59.68,63.8,63.2,No
-Nevada,West,87,63.38,60.69,70.7,63.2,No
-New Hampshire,Northeast,71,59.42,59.69,62.0,63.2,No
-New Jersey,Northeast,67,56.75,59.13,62.8,63.2,No
-New Mexico,West,81,61.9,60.28,59.0,63.2,No
-New York,Northeast,87,60.43,59.93,58.1,63.2,No
-North Carolina,South,78,60.79,60.01,63.6,63.2,No
-North Dakota,Midwest,83,62.89,60.54,64.4,63.2,No
-Ohio,Midwest,77,60.38,59.91,69.4,63.2,No
-Oklahoma,South,75,58.35,59.44,69.2,63.2,No
-Oregon,West,74,57.34,59.21,71.7,63.2,No
-Pennsylvania,Northeast,74,66.57,61.31,70.2,63.2,Yes
-Rhode Island,Northeast,63,61.44,60.1,62.5,63.2,No
-South Carolina,South,76,58.41,59.45,69.1,63.2,No
-South Dakota,Midwest,70,60.51,59.93,54.2,63.2,No
-Tennessee,South,77,61.97,60.28,56.0,63.2,No
-Texas,South,77,61.19,60.1,63.6,63.2,No
-Utah,West,71,62.58,60.38,75.0,63.2,No
-Vermont,Northeast,85,57.18,59.11,53.2,63.2,No
-Virginia,South,77,62.88,60.49,54.7,63.2,No
-Washington,West,73,63.33,60.57,66.7,63.2,No
-West Virginia,South,81,63.88,60.77,69.0,63.2,No
-Wisconsin,Midwest,75,55.95,58.89,72.0,63.2,No
-Wyoming,West,71,60.69,59.97,58.8,63.2,No
+state,region,customers,avg_order,avg_order_after_chance,men_discounted_pct,men_discounted_after_chance_pct,outside_chance_range,discount_use_outside_chance_range
+Alabama,South,89,59.11,59.59,58.1,63.2,No,No
+Alaska,West,72,67.6,61.51,60.4,63.2,Yes,No
+Arizona,West,65,66.55,61.16,55.0,63.2,Yes,No
+Arkansas,South,79,61.11,60.09,68.5,63.2,No,No
+California,West,95,59.0,59.56,60.6,63.2,No,No
+Colorado,West,75,56.29,58.97,63.3,63.2,No,No
+Connecticut,Northeast,78,54.18,58.44,51.0,63.2,Yes,No
+Delaware,South,86,55.33,58.63,63.9,63.2,No,No
+Florida,South,68,55.85,58.93,64.6,63.2,No,No
+Georgia,South,79,58.8,59.53,65.3,63.2,No,No
+Hawaii,West,65,57.72,59.35,62.7,63.2,No,No
+Idaho,West,93,60.08,59.85,64.4,63.2,No,No
+Illinois,Midwest,92,61.05,60.11,59.7,63.2,No,No
+Indiana,Midwest,79,58.92,59.56,72.6,63.2,No,No
+Iowa,Midwest,69,60.88,60.01,69.2,63.2,No,No
+Kansas,Midwest,63,54.56,58.72,45.4,63.2,No,Yes
+Kentucky,South,79,55.72,58.8,69.4,63.2,No,No
+Louisiana,South,84,57.71,59.25,61.4,63.2,No,No
+Maine,Northeast,77,56.99,59.11,54.0,63.2,No,No
+Maryland,South,86,55.76,58.74,65.5,63.2,No,No
+Massachusetts,Northeast,72,60.89,60.01,62.5,63.2,No,No
+Michigan,Midwest,73,62.1,60.29,59.2,63.2,No,No
+Minnesota,Midwest,88,56.56,58.93,65.0,63.2,No,No
+Mississippi,South,80,61.04,60.07,69.1,63.2,No,No
+Missouri,Midwest,81,57.91,59.31,63.5,63.2,No,No
+Montana,West,96,60.25,59.9,62.1,63.2,No,No
+Nebraska,Midwest,87,59.45,59.68,63.8,63.2,No,No
+Nevada,West,87,63.38,60.69,70.7,63.2,No,No
+New Hampshire,Northeast,71,59.42,59.69,62.0,63.2,No,No
+New Jersey,Northeast,67,56.75,59.13,62.8,63.2,No,No
+New Mexico,West,81,61.9,60.28,59.0,63.2,No,No
+New York,Northeast,87,60.43,59.93,58.1,63.2,No,No
+North Carolina,South,78,60.79,60.01,63.6,63.2,No,No
+North Dakota,Midwest,83,62.89,60.54,64.4,63.2,No,No
+Ohio,Midwest,77,60.38,59.91,69.4,63.2,No,No
+Oklahoma,South,75,58.35,59.44,69.2,63.2,No,No
+Oregon,West,74,57.34,59.21,71.7,63.2,No,No
+Pennsylvania,Northeast,74,66.57,61.31,70.2,63.2,Yes,No
+Rhode Island,Northeast,63,61.44,60.1,62.5,63.2,No,No
+South Carolina,South,76,58.41,59.45,69.1,63.2,No,No
+South Dakota,Midwest,70,60.51,59.93,54.2,63.2,No,No
+Tennessee,South,77,61.97,60.28,56.0,63.2,No,No
+Texas,South,77,61.19,60.1,63.6,63.2,No,No
+Utah,West,71,62.58,60.38,75.0,63.2,No,No
+Vermont,Northeast,85,57.18,59.11,53.2,63.2,No,No
+Virginia,South,77,62.88,60.49,54.7,63.2,No,No
+Washington,West,73,63.33,60.57,66.7,63.2,No,No
+West Virginia,South,81,63.88,60.77,69.0,63.2,No,No
+Wisconsin,Midwest,75,55.95,58.89,72.0,63.2,No,No
+Wyoming,West,71,60.69,59.97,58.8,63.2,No,No

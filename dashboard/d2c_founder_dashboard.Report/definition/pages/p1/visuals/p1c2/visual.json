@@ -7,7 +7,7 @@
     "z": 0,
     "height": 90,
     "width": 300,
-    "tabOrder": 3
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "card",
@@ -25,14 +25,14 @@
                           "Entity": "tiers"
                         }
                       },
-                      "Property": "revenue"
+                      "Property": "order_value"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(tiers.revenue)",
-              "displayName": "Revenue (latest orders)"
+              "queryRef": "Sum(tiers.order_value)",
+              "displayName": "Value of latest orders"
             }
           ]
         }
