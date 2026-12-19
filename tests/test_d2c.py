@@ -208,3 +208,10 @@ def test_map_colours_only_the_average_order_test():
     assert coloured == sorted(m["geography"]["states_outside_chance_range_avg_order"])
     flagged = sorted(st.loc[st["discount_use_outside_chance_range"] == "Yes", "state"])
     assert flagged == sorted(m["geography"]["states_outside_chance_range_men_discounted"])
+
+
+@needs_data
+def test_loyalty_intervals_are_clean_shares():
+    text = (RESULTS / "dashboard" / "segments.csv").read_text()
+    seg = pd.read_csv(RESULTS / "dashboard" / "segments.csv")
+    assert "-0.0" not in text and (seg["loyal_low_pct"] >= 0).all() and (seg["loyal_high_pct"] <= 100).all()

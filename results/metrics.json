@@ -713,7 +713,18 @@
    },
    "wider_segment": "discounted on the latest order and 25+ previous purchases (the median)",
    "wider_customers": 872,
-   "wider_tightest_margin_at_50pct": 0.08420266366825938
+   "wider_tightest_margin_at_50pct": 0.08420266366825938,
+   "margin_from_break_even_at_50pct": {
+    "depth 10%, margin 40%": 0.125,
+    "depth 10%, margin 60%": 0.08333333333333334,
+    "depth 20%, margin 40%": 0.25,
+    "depth 20%, margin 60%": 0.16666666666666669,
+    "depth 30%, margin 40%": 0.37499999999999994,
+    "depth 30%, margin 60%": 0.25
+   },
+   "power_note": "Sample sizes are for the repeat rate. Power for gross profit per customer needs its spread across customers, which only the brand's own order data can give.",
+   "break_even_cases_this_test_can_establish": 5,
+   "needed_per_group_tightest_break_even": 446
   }
  }
 }

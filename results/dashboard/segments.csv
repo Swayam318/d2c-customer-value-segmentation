@@ -1,7 +1,7 @@
 value_tier,group,customers,segment,tier_order,promo_dependency_pct,loyal_pct,loyal_low_pct,loyal_high_pct
 High,Not subscribed,846,High / Not subscribed,2,21.2,29.8,26.8,33.0
 High,Subscribers,323,High / Subscribers,2,100.0,31.0,26.2,36.2
-Low,Not subscribed,585,Low / Not subscribed,4,20.9,0.0,-0.0,0.7
+Low,Not subscribed,585,Low / Not subscribed,4,20.9,0.0,0.0,0.7
 Low,Subscribers,196,Low / Subscribers,4,100.0,0.0,0.0,1.9
 Middle,Not subscribed,842,Middle / Not subscribed,3,23.5,11.0,9.1,13.3
 Middle,Subscribers,328,Middle / Subscribers,3,100.0,9.8,7.0,13.4

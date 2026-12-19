@@ -69,7 +69,7 @@ None of the three goes with higher spend on the latest order, which no definitio
   - purchase history, order amount and long-history share, each by 11 groupings (including discounted against full price);
   - discount use among men, by 8 groupings.
 
-  Three were below p = 0.05, about what chance gives; after the Benjamini-Hochberg correction, none remain.
+  Three were below p = 0.05, about what chance gives; after the Benjamini-Hochberg correction, none remain. The discounted against full-price rows in this set use all customers, so they mix the discount with gender. The men-only comparison in the answer above is reported separately, outside the corrected set.
 - **"Not significant" is not "no difference".** Each null result comes with the size of difference it could have detected.
   - A typical state would need to differ by about $8 an order, or 19 points of discount use, to be detected reliably.
   - Top-tier customers would need to differ from the rest by about 6 points on an attribute.
@@ -97,9 +97,9 @@ None of the three goes with higher spend on the latest order, which no definitio
 | **Segment** | 442 customers (11% of the value): 38+ previous purchases and a discount on the latest order. 61% are subscribers. |
 | **Trigger** | A customer enters the top quarter of purchase history while still receiving discounts. That is 38+ purchases here; the brand should set the line from its own data. |
 | **Rollout** | Randomly stop discounts for half of the segment for three months. Randomise separately among subscribers and others, because a subscriber's discount is part of the subscription. |
-| **Metric** | **Primary:** gross profit per customer over 90 days. **Secondary:** 90-day repeat rate, tested one-sided for non-inferiority (did it fall by less than an agreed margin?). **Guardrails:** cancellations and complaints. |
+| **Metric** | **Primary:** gross profit per customer over 90 days. **Secondary:** 90-day repeat rate, tested one-sided for non-inferiority (did it fall by less than a margin?). The margin comes from the break-even rule: at a 50% repeat rate it is half of discount depth ÷ gross margin, 8.3-37.5 points across the scenarios. The sample sizes are for the repeat rate; power for gross profit needs its spread across customers, which only the brand's own order data can give. **Guardrails:** cancellations and complaints. |
 | **Margin** | The discount cost them $2,900-$11,400 on their latest orders. Ending it pays unless more than 17-75% of their orders are lost (discount depth divided by margin). |
-| **Trade-off** | The baseline repeat rate is unknown. At 50%, 221 per half can only establish a margin of 11.8 points, and a 5-point margin needs 1,237 per half. Widening the test to the 872 discounted customers with 25+ purchases tightens the margin to 8.4 points. If repeat buying holds, extend the sunset to High-tier discount users; if not, keep the discount as a milestone reward. |
+| **Trade-off** | The baseline repeat rate is unknown. At 50%, 221 per half can only establish a margin of 11.8 points: enough for 5 of the 6 break-even scenarios. The tightest (8.3 points, at 10% depth and 60% margin) needs 446 per half. Widening the test to the 872 discounted customers with 25+ purchases tightens the margin to 8.4 points. If repeat buying holds, extend the sunset to High-tier discount users; if not, keep the discount as a milestone reward. |
 
 **Ideal customer profile.**
 

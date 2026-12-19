@@ -313,7 +313,8 @@ def body(m, loyal, defs):
                 f"{r['measure']} by {r['grouping']} (p = {r['p']:.3f}, adjusted {r['p_adjusted']:.2f})"
                 for r in m["comparisons"]["smallest"][:3]
             )
-            + ". 'No significant difference' means no difference large enough to detect; sections 5, 6 and 9 give how large that is. Full list: results/comparisons.csv.",
+            + ". The discounted against full-price rows in this set use all customers, so they mix the discount with gender; the men-only comparison that the "
+            "headline relies on is reported separately in section 5, outside this corrected set. 'No significant difference' means no difference large enough to detect; sections 5, 6 and 9 give how large that is. Full list: results/comparisons.csv.",
             B,
         ),
         Paragraph("9. Retention playbook", H2),
@@ -339,7 +340,11 @@ def body(m, loyal, defs):
                 ],
                 [
                     "Metric",
-                    "Primary: gross profit per customer over 90 days, which captures both lower discount cost and any lost orders. Secondary: 90-day repeat-purchase rate, tested for non-inferiority (one-sided: did it fall by less than the margin?). Guardrails: subscription cancellations and complaints.",
+                    "Primary: gross profit per customer over 90 days, which captures both lower discount cost and any lost orders. Secondary: 90-day repeat-purchase rate, tested for non-inferiority (one-sided: did it fall by less than the margin?). "
+                    "The margin comes from the break-even rule: orders can fall by up to discount depth / gross margin before ending the discount costs money, so at a 50% repeat rate the margin is half that share "
+                    f"({min(h['margin_from_break_even_at_50pct'].values()) * 100:.1f}-{max(h['margin_from_break_even_at_50pct'].values()) * 100:.1f} points across the depth and margin scenarios). "
+                    "The sample sizes below are for the repeat rate; power for gross profit needs its spread across customers, which only the brand's own order data can give. "
+                    "Guardrails: subscription cancellations and complaints.",
                 ],
                 [
                     "Margin impact",
@@ -349,7 +354,7 @@ def body(m, loyal, defs):
                     "Trade-off",
                     f"Some customers may leave or buy less, and subscribers may see the discount as part of what they pay for. The baseline repeat rate is unknown: at 50%, {h['customers_per_group']} per half can only establish a margin of {h['tightest_margin']['base 50%'] * 100:.1f} points; "
                     f"at the {h['baseline_implied_by_stated_frequency']:.0%} implied by stated frequency (which is unreliable), {h['tightest_margin'][next(k for k in h['tightest_margin'] if k != 'base 50%')] * 100:.1f}. "
-                    f"A 5-point margin needs {h['needed_per_group']['base 50%, margin 5%']:,} per half at 50%. Widening to the {h['wider_customers']} discounted customers with 25+ purchases tightens the margin to {h['wider_tightest_margin_at_50pct'] * 100:.1f} points.",
+                    f"That covers {h['break_even_cases_this_test_can_establish']} of the 6 break-even scenarios; the tightest ({min(h['margin_from_break_even_at_50pct'].values()) * 100:.1f} points) needs {h['needed_per_group_tightest_break_even']:,} per half. Widening to the {h['wider_customers']} discounted customers with 25+ purchases tightens the margin to {h['wider_tightest_margin_at_50pct'] * 100:.1f} points.",
                 ],
             ],
             [26, 148],

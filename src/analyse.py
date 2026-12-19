@@ -178,18 +178,18 @@ def sunset_plan(d):
     """The segment to test first: loyal customers (definition A) whose latest order was discounted."""
     seg = d[d["deep_history"] & d["discount"]]
     other_discounted = d[~d["deep_history"] & d["discount"]]
-    revenue_seg = seg["amount"].sum()
+    value_seg = seg["amount"].sum()
     out = {
         "segment": "Loyal (38+ previous purchases) and discounted on the latest order",
         "customers": len(seg),
         "share_of_customers": len(seg) / len(d),
-        "order_value": float(revenue_seg),
-        "share_of_order_value": float(revenue_seg / d["amount"].sum()),
+        "order_value": float(value_seg),
+        "share_of_order_value": float(value_seg / d["amount"].sum()),
         "share_subscribers": float(seg["subscriber"].mean()),
         "avg_order": float(seg["amount"].mean()),
         "avg_order_other_discounted": float(other_discounted["amount"].mean()),
         "avg_orders_a_year": float(seg["orders_a_year"].mean()),
-        "discount_cost_by_depth": {f"{x:.0%}": float(discount_cost(revenue_seg, x)) for x in DEPTHS},
+        "discount_cost_by_depth": {f"{x:.0%}": float(discount_cost(value_seg, x)) for x in DEPTHS},
         "break_even_order_loss": {
             f"depth {x:.0%}, margin {m:.0%}": break_even_loss(x, m) for x in DEPTHS for m in MARGINS
         },
@@ -215,7 +215,21 @@ def sunset_plan(d):
         "wider_segment": "discounted on the latest order and 25+ previous purchases (the median)",
         "wider_customers": len(wider),
         "wider_tightest_margin_at_50pct": smallest_margin(0.5, wider_half),
+        # The margin is not a free choice: ending the discount pays while the share of orders lost stays
+        # below depth / margin, so the margin in repeat-rate points is baseline x that share.
+        "margin_from_break_even_at_50pct": {
+            f"depth {x:.0%}, margin {mg:.0%}": 0.5 * break_even_loss(x, mg) for x in DEPTHS for mg in MARGINS
+        },
+        "power_note": "Sample sizes are for the repeat rate. Power for gross profit per customer needs its "
+        "spread across customers, which only the brand's own order data can give.",
     }
+    h = out["holdout"]
+    h["break_even_cases_this_test_can_establish"] = sum(
+        v >= h["tightest_margin"]["base 50%"] for v in h["margin_from_break_even_at_50pct"].values()
+    )
+    h["needed_per_group_tightest_break_even"] = noninferiority_size(
+        0.5, min(h["margin_from_break_even_at_50pct"].values())
+    )
     return out
 
 
@@ -241,7 +255,7 @@ def dashboard_tables(d, states, sql):
         tier_order=seg["value_tier"].map(order),
         promo_dependency_pct=(100 * seg["promo"]).round(1),
         loyal_pct=(100 * seg["loyal"]).round(1),
-        loyal_low_pct=(100 * low).round(1),
+        loyal_low_pct=np.clip(np.round(100 * low, 1), 0, None) + 0.0,  # no "-0.0" at a 0% share
         loyal_high_pct=(100 * high).round(1),
     ).drop(columns=["promo", "loyal"])
     seg.to_csv(folder / "segments.csv", index=False)
