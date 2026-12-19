@@ -119,9 +119,11 @@ def summary_page(m, loyal, defs):
         Paragraph(
             f"<b>1. Test, do not cut.</b> Stop discounts for a random half of the {s['customers']} long-history customers who were discounted "
             f"({pc(s['share_of_order_value'])} of the value), randomising separately among subscribers and others, for three months. "
-            "Primary measure: gross profit per customer; the test asks whether repeat buying fell by less than an agreed margin (non-inferiority). "
+            "Primary measure: gross profit per customer; the test also asks whether repeat buying fell by less than the break-even margin (non-inferiority), "
+            "the fall at which ending the discount starts to lose money. "
             f"At a 20% discount and 40% margin, ending it pays unless more than {pc(s['break_even_order_loss']['depth 20%, margin 40%'])} of their orders are lost. "
-            f"Trade-off: with {h['customers_per_group']} per half, only a margin of about {h['tightest_margin']['base 50%'] * 100:.0f} points in a 50% repeat rate can be established; "
+            f"Trade-off: with {h['customers_per_group']} per half, only a margin of about {h['tightest_margin']['base 50%'] * 100:.0f} points in a 50% repeat rate can be established "
+            f"({h['break_even_cases_this_test_can_establish']} of 6 break-even scenarios; sizes are for the repeat rate, as gross profit's spread is unknown); "
             f"widening to the {h['wider_customers']} discounted customers with 25+ purchases tightens it to {h['wider_tightest_margin_at_50pct'] * 100:.0f}.",
             B,
         ),
@@ -133,7 +135,7 @@ def summary_page(m, loyal, defs):
         Paragraph(
             f"<b>3. Do not target by demographics.</b> Top-tier customers differ from the rest on order amount and history by construction. On everything else they match: "
             f"the largest gap in gender, age, region, category, payment or other attributes is {max(v['largest_gap_points'] for v in ic['attributes'].values()):.1f} points, "
-            f"about the {ic['detectable_gap_points_at_50pct']:.0f} points this comparison can detect, and none survives the chance check. Acquire broadly, then move customers "
+            f"below the {ic['detectable_gap_points_at_50pct']:.0f} points this comparison can detect, and none survives the chance check. Acquire broadly, then move customers "
             "towards larger, repeated orders.",
             B,
         ),
