@@ -1,0 +1,5 @@
+loyalty,latest_order,customers,pct_of_customers,avg_order,avg_previous_purchases,avg_orders_a_year,pct_subscribers,pct_women
+Loyal (38+ purchases),Discounted,442,11.3,60.04,44.1,17.6,61.1,0.0
+Loyal (38+ purchases),Full price,556,14.3,60.58,43.9,16.7,0.0,55.8
+Not yet loyal,Discounted,1235,31.7,59.01,19.2,17.6,63.4,0.0
+Not yet loyal,Full price,1667,42.7,59.98,18.8,17.6,0.0,56.3

@@ -1,0 +1,134 @@
+table tiers
+	lineageTag: 9d8da72f-c9f7-583e-98d1-09a3ac7d3973
+
+	column value_tier
+		dataType: string
+		sortByColumn: tier_order
+		lineageTag: e8bcbeff-71f5-55f0-982b-75df6aed9450
+		summarizeBy: none
+		sourceColumn: value_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 92abcb13-0bc0-5b34-80a6-0c4e7bab8789
+		summarizeBy: sum
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 53b19df1-2de8-5b6c-85af-24086db06376
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_of_revenue
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0ec8b6cc-e546-5afa-ae94-4553a5036c06
+		summarizeBy: sum
+		sourceColumn: pct_of_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_order
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 9314a680-a5bb-5c8c-a5b8-b57a45807881
+		summarizeBy: average
+		sourceColumn: avg_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_previous_purchases
+		dataType: double
+		lineageTag: 041bb8a9-9c20-5d70-9bff-d553a7d87733
+		summarizeBy: average
+		sourceColumn: avg_previous_purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_orders_a_year
+		dataType: double
+		lineageTag: a39207cd-4ea7-5876-876e-454947fd32e3
+		summarizeBy: average
+		sourceColumn: avg_orders_a_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_estimated_yearly_spend
+		dataType: double
+		formatString: \$#,0
+		lineageTag: a7bc663d-0a11-52b1-8dce-202dd8a1060e
+		summarizeBy: average
+		sourceColumn: avg_estimated_yearly_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_discounted
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4ea08447-053e-5429-99f9-47e7fbff92cd
+		summarizeBy: average
+		sourceColumn: pct_discounted
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_subscribers
+		dataType: double
+		lineageTag: 703b9b36-faa0-5bf9-98d5-db74d898a119
+		summarizeBy: average
+		sourceColumn: pct_subscribers
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_age
+		dataType: double
+		lineageTag: a47313a8-e87a-5acb-86b7-618e3c9de810
+		summarizeBy: average
+		sourceColumn: avg_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_satisfied
+		dataType: double
+		lineageTag: f92db67e-42af-5881-aacc-28d69f82f693
+		summarizeBy: average
+		sourceColumn: pct_satisfied
+
+		annotation SummarizationSetBy = Automatic
+
+	column tier_order
+		dataType: int64
+		lineageTag: a5a2589f-b630-557e-942f-14126375ee06
+		summarizeBy: none
+		sourceColumn: tier_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_loyal
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2496861c-881e-5523-ab82-54f345b1c6fd
+		summarizeBy: average
+		sourceColumn: pct_loyal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tiers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "tiers.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"value_tier", type text}, {"customers", Int64.Type}, {"revenue", type number}, {"pct_of_revenue", type number}, {"avg_order", type number}, {"avg_previous_purchases", type number}, {"avg_orders_a_year", type number}, {"avg_estimated_yearly_spend", type number}, {"pct_discounted", type number}, {"pct_subscribers", type number}, {"avg_age", type number}, {"pct_satisfied", type number}, {"tier_order", Int64.Type}, {"pct_loyal", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,9 @@
+value_tier,loyalty,customers,discounted_customers,discounted_revenue,revenue,pct_revenue_discounted
+Top,Loyal,441,201,15057.0,33710.0,44.7
+Top,Not yet loyal,340,151,12515.0,28246.0,44.3
+High,Loyal,360,149,8173.0,19541.0,41.8
+High,Not yet loyal,809,330,22942.0,57119.0,40.2
+Middle,Loyal,180,87,3174.0,6508.0,48.8
+Middle,Not yet loyal,991,425,23935.0,56632.0,42.3
+Low,Loyal,17,5,133.0,458.0,29.0
+Low,Not yet loyal,762,329,13482.0,30867.0,43.7

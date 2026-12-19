@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "p4n",
+  "position": {
+    "x": 850,
+    "y": 70,
+    "z": 0,
+    "height": 470,
+    "width": 410,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Short history (12 or fewer purchases) would mark an entry-point category; 38 or more, a retention category.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "All four categories have about the same mix: 24-28% short, 24-28% loyal. The differences are within chance, so no category works as an entry point or a retention lever in this data.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+category,season,customers,avg_previous_purchases,pct_short_history,pct_loyal,avg_order
+Accessories,Fall,324,24.7,27.2,26.5,61.34
+Accessories,Spring,301,25.9,19.6,26.6,56.5
+Accessories,Summer,312,26.8,23.1,28.2,60.99
+Accessories,Winter,303,25.5,24.8,25.1,60.37
+Clothing,Fall,427,25.5,23.4,25.5,61.41
+Clothing,Spring,454,24.8,24.9,22.0,61.0
+Clothing,Summer,408,24.5,24.5,24.0,56.56
+Clothing,Winter,448,26.1,22.8,27.5,60.88
+Footwear,Fall,136,24.6,25.0,22.8,63.71
+Footwear,Spring,163,24.2,27.0,23.9,58.62
+Footwear,Summer,160,25.6,26.3,25.0,58.71
+Footwear,Winter,140,26.7,17.1,25.7,60.57
+Outerwear,Fall,88,24.4,30.7,26.1,59.76
+Outerwear,Spring,81,26.0,22.2,30.9,54.63
+Outerwear,Summer,75,24.3,29.3,24.0,57.04
+Outerwear,Winter,80,25.2,31.3,32.5,57.02

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "p2n",
+  "position": {
+    "x": 790,
+    "y": 410,
+    "z": 0,
+    "height": 230,
+    "width": 470,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Every subscriber got a discount, and other customers about one time in five.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Loyalty does not change with promo dependency: in each tier, subscribers and others are equally loyal.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "So discounts are not buying loyalty, and loyal customers do not avoid them. Whether loyal customers would keep buying without a discount can only be learned by testing (see the playbook).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

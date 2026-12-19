@@ -1,0 +1,619 @@
+{
+ "audit": {
+  "customers": 3900,
+  "columns": 26,
+  "states": 50,
+  "missing_ratings": 37,
+  "discount_equals_promo_code": true,
+  "women_with_discount": 0,
+  "women_subscribed": 0,
+  "subscribers_without_discount": 0,
+  "share_women": 0.32,
+  "share_discounted": 0.43,
+  "share_men_discounted": 0.6323529411764706,
+  "file_sorted_discounted_first": true,
+  "store_pickup_orders": 650,
+  "amount_range": [
+   20,
+   100
+  ],
+  "previous_purchases_range": [
+   1,
+   50
+  ],
+  "age_range": [
+   18,
+   70
+  ],
+  "frequency_answers_merged": {
+   "Bi-Weekly": "Fortnightly",
+   "Every 3 Months": "Quarterly"
+  },
+  "largest_numeric_correlation": 0.040512827982805394
+ },
+ "metrics_defined": {
+  "promo_dependency": {
+   "how": "Did the customer's latest order need a discount? 1 if a discount was applied, else 0.",
+   "why": "Who buys only when there is a deal. Discount and promo code are identical in this data, so they count once."
+  },
+  "orders_a_year": {
+   "how": "Orders a year implied by the customer's stated purchase frequency.",
+   "why": "How often a customer comes back: the closest thing to retention without timestamps."
+  },
+  "estimated_yearly_spend": {
+   "how": "Latest order amount times orders a year.",
+   "why": "What a customer is worth per year, if the latest order is typical. An estimate: only one order is recorded."
+  },
+  "value_score": {
+   "how": "Average percentile of order amount, previous purchases and orders a year (equal weights).",
+   "why": "One ranking of customers by worth, from spend, history and cadence together."
+  },
+  "value_tier": {
+   "how": "Top 20%, High 30%, Middle 30%, Low 20% of the value score (equal scores share a tier).",
+   "why": "Who to protect, grow or leave alone."
+  },
+  "satisfaction": {
+   "how": "Satisfied if the rating is 4.0 or more, unhappy if 3.0 or less, else neutral; unknown if missing.",
+   "why": "Whether value comes with goodwill, or is at risk."
+  },
+  "deep_history": {
+   "how": "38 or more previous purchases (the top quarter).",
+   "why": "Customers who have already bought many times: the plainest sign of loyalty."
+  }
+ },
+ "loyalty": {
+  "definitions": {
+   "A. Purchase history": "38 or more previous purchases",
+   "B. Buying cadence": "buys monthly or more often (stated frequency)",
+   "C. Full-price regular": "25 or more previous purchases and no discount on the latest order"
+  },
+  "signals_agree": {
+   "correlations": {
+    "Previous purchases": {
+     "Previous purchases": 1.0,
+     "Orders a year": 0.0052,
+     "Subscriber": 0.0311,
+     "Review rating": 0.0038,
+     "Paid full price": -0.0235
+    },
+    "Orders a year": {
+     "Previous purchases": 0.0052,
+     "Orders a year": 1.0,
+     "Subscriber": 0.0115,
+     "Review rating": -0.0043,
+     "Paid full price": -0.0061
+    },
+    "Subscriber": {
+     "Previous purchases": 0.0311,
+     "Orders a year": 0.0115,
+     "Subscriber": 1.0,
+     "Review rating": -0.0019,
+     "Paid full price": -0.7002
+    },
+    "Review rating": {
+     "Previous purchases": 0.0038,
+     "Orders a year": -0.0043,
+     "Subscriber": -0.0019,
+     "Review rating": 1.0,
+     "Paid full price": 0.0122
+    },
+    "Paid full price": {
+     "Previous purchases": -0.0235,
+     "Orders a year": -0.0061,
+     "Subscriber": -0.7002,
+     "Review rating": 0.0122,
+     "Paid full price": 1.0
+    }
+   },
+   "largest": 0.7002024919882507,
+   "mean_abs": 0.07997404108719534
+  },
+  "comparison": {
+   "A. Purchase history": {
+    "rule": "38 or more previous purchases",
+    "share": 0.2558974358974359,
+    "order_amount_loyal": 60.3376753507014,
+    "order_amount_rest": 59.567195037904895,
+    "order_amount_correlation": 0.014196654669056452,
+    "share_women": 0.3106212424849699,
+    "share_discounted": 0.44288577154308617,
+    "predictable_from_profile": {
+     "logistic": 0.5269988633365974,
+     "boosted trees": 0.5251353844836468,
+     "chance_95th": 0.5244883288285738,
+     "p_logistic": 0.04477611940298507,
+     "inputs": [
+      "age",
+      "amount",
+      "rating",
+      "orders_a_year",
+      "gender",
+      "category",
+      "season",
+      "size",
+      "color",
+      "region",
+      "payment",
+      "shipping",
+      "subscriber",
+      "discount"
+     ]
+    }
+   },
+   "B. Buying cadence": {
+    "rule": "buys monthly or more often (stated frequency)",
+    "share": 0.5592307692307692,
+    "order_amount_loyal": 59.51535992663916,
+    "order_amount_rest": 60.08027923211169,
+    "order_amount_correlation": -0.011843026065126577,
+    "share_women": 0.3246217331499312,
+    "share_discounted": 0.4309949564419991,
+    "predictable_from_profile": {
+     "logistic": 0.4880109806544916,
+     "boosted trees": 0.4984059006614585,
+     "chance_95th": 0.5196474177137738,
+     "p_logistic": 0.8059701492537313,
+     "inputs": [
+      "age",
+      "amount",
+      "rating",
+      "previous_purchases",
+      "gender",
+      "category",
+      "season",
+      "size",
+      "color",
+      "region",
+      "payment",
+      "shipping",
+      "subscriber",
+      "discount"
+     ]
+    }
+   },
+   "C. Full-price regular": {
+    "rule": "25 or more previous purchases and no discount on the latest order",
+    "share": 0.2928205128205128,
+    "order_amount_loyal": 60.79597197898424,
+    "order_amount_rest": 59.337200870195794,
+    "order_amount_correlation": 0.028030305672376816,
+    "share_women": 0.542031523642732,
+    "share_discounted": 0.0,
+    "predictable_from_profile": {
+     "logistic": 0.7430233207900849,
+     "boosted trees": 0.7410732541792131,
+     "chance_95th": 0.5167168523600822,
+     "p_logistic": 0.004975124378109453,
+     "inputs": [
+      "age",
+      "amount",
+      "rating",
+      "orders_a_year",
+      "gender",
+      "category",
+      "season",
+      "size",
+      "color",
+      "region",
+      "payment",
+      "shipping",
+      "subscriber"
+     ]
+    }
+   },
+   "agreement_kappa": {
+    "A. Purchase history vs B. Buying cadence": -0.024348077720531824,
+    "A. Purchase history vs C. Full-price regular": 0.33913210896177215,
+    "B. Buying cadence vs C. Full-price regular": -0.01138137767763947
+   }
+  },
+  "chosen": "A. Purchase history"
+ },
+ "comparisons": {
+  "count": 37,
+  "below_005_raw": 3,
+  "below_005_adjusted": 0,
+  "smallest": [
+   {
+    "grouping": "season",
+    "measure": "order amount",
+    "spread": 1.2701,
+    "chance_spread": 0.5855,
+    "p": 0.013,
+    "p_adjusted": 0.3051
+   },
+   {
+    "grouping": "region",
+    "measure": "share loyal",
+    "spread": 0.0227,
+    "chance_spread": 0.0107,
+    "p": 0.0165,
+    "p_adjusted": 0.3051
+   },
+   {
+    "grouping": "gender",
+    "measure": "previous purchases",
+    "spread": 0.5182,
+    "chance_spread": 0.1514,
+    "p": 0.028,
+    "p_adjusted": 0.3452
+   },
+   {
+    "grouping": "state",
+    "measure": "share loyal",
+    "spread": 0.0569,
+    "chance_spread": 0.0489,
+    "p": 0.054,
+    "p_adjusted": 0.4216
+   },
+   {
+    "grouping": "subscriber",
+    "measure": "previous purchases",
+    "spread": 0.4458,
+    "chance_spread": 0.1493,
+    "p": 0.057,
+    "p_adjusted": 0.4216
+   },
+   {
+    "grouping": "state",
+    "measure": "order amount",
+    "spread": 2.9894,
+    "chance_spread": 2.6443,
+    "p": 0.1034,
+    "p_adjusted": 0.6256
+   },
+   {
+    "grouping": "region",
+    "measure": "previous purchases",
+    "spread": 0.5528,
+    "chance_spread": 0.3612,
+    "p": 0.1274,
+    "p_adjusted": 0.6256
+   },
+   {
+    "grouping": "size",
+    "measure": "share loyal",
+    "spread": 0.0161,
+    "chance_spread": 0.0107,
+    "p": 0.1434,
+    "p_adjusted": 0.6256
+   }
+  ]
+ },
+ "discounted_vs_full_price": {
+  "previous_purchases": {
+   "discounted": 25.74299344066786,
+   "full_price": 25.056230319388213,
+   "full_price_men": 25.645128205128206
+  },
+  "orders_a_year": {
+   "discounted": 17.5551580202743,
+   "full_price": 17.40800719748088,
+   "full_price_men": 17.233846153846155
+  },
+  "amount": {
+   "discounted": 59.27906976744186,
+   "full_price": 60.130454340980656,
+   "full_price_men": 59.97846153846154
+  },
+  "rating": {
+   "discounted": 3.7396951219512196,
+   "full_price": 3.7577147998200626,
+   "full_price_men": 3.7785641025641024
+  }
+ },
+ "value_tiers": [
+  {
+   "value_tier": "Top",
+   "customers": 781,
+   "revenue": 61956.0,
+   "pct_of_revenue": 26.6,
+   "avg_order": 79.33,
+   "avg_previous_purchases": 37.4,
+   "avg_orders_a_year": 31.0,
+   "avg_estimated_yearly_spend": 2342.0,
+   "pct_discounted": 45.1,
+   "pct_subscribers": 29.1,
+   "avg_age": 44.5,
+   "pct_satisfied": 43.9
+  },
+  {
+   "value_tier": "High",
+   "customers": 1169,
+   "revenue": 76660.0,
+   "pct_of_revenue": 32.9,
+   "avg_order": 65.58,
+   "avg_previous_purchases": 29.0,
+   "avg_orders_a_year": 19.9,
+   "avg_estimated_yearly_spend": 1170.0,
+   "pct_discounted": 41.0,
+   "pct_subscribers": 26.5,
+   "avg_age": 44.0,
+   "pct_satisfied": 41.7
+  },
+  {
+   "value_tier": "Middle",
+   "customers": 1171,
+   "revenue": 63140.0,
+   "pct_of_revenue": 27.1,
+   "avg_order": 53.92,
+   "avg_previous_purchases": 21.5,
+   "avg_orders_a_year": 13.6,
+   "avg_estimated_yearly_spend": 596.0,
+   "pct_discounted": 43.7,
+   "pct_subscribers": 26.4,
+   "avg_age": 44.0,
+   "pct_satisfied": 41.1
+  },
+  {
+   "value_tier": "Low",
+   "customers": 779,
+   "revenue": 31325.0,
+   "pct_of_revenue": 13.4,
+   "avg_order": 40.21,
+   "avg_previous_purchases": 13.7,
+   "avg_orders_a_year": 6.1,
+   "avg_estimated_yearly_spend": 202.0,
+   "pct_discounted": 42.9,
+   "pct_subscribers": 26.6,
+   "avg_age": 43.8,
+   "pct_satisfied": 41.5
+  }
+ ],
+ "segments": {
+  "silhouette_by_k": {
+   "2": 0.2419375859641682,
+   "3": 0.16900838803781648,
+   "4": 0.16792646131963399,
+   "5": 0.16212627062067153,
+   "6": 0.15525424644835384,
+   "7": 0.15069694026506755,
+   "8": 0.14992678452329736
+  },
+  "chosen_k": 2,
+  "silhouette_shuffled_data": 0.15306266571263558,
+  "stability_ari": 0.7030294841953274,
+  "tiers_vs_clusters_ari": 0.0009902975510002925,
+  "cluster_sizes": [
+   1053,
+   2847
+  ],
+  "cluster_centres": {
+   "0": {
+    "age": 44.231,
+    "amount": 59.492,
+    "previous_purchases": 26.085,
+    "orders_a_year": 17.954,
+    "rating": 3.747,
+    "discount": 1.0,
+    "subscriber": 1.0
+   },
+   "1": {
+    "age": 44.008,
+    "amount": 59.865,
+    "previous_purchases": 25.08,
+    "orders_a_year": 17.293,
+    "rating": 3.751,
+    "discount": 0.219,
+    "subscriber": 0.0
+   }
+  },
+  "numbers_only": {
+   "silhouette_by_k": {
+    "2": 0.14783428319880818,
+    "3": 0.16990895377355356,
+    "4": 0.16815293931744532,
+    "5": 0.17160378581919303,
+    "6": 0.171380247720416,
+    "7": 0.17238854903330483,
+    "8": 0.17794257503146121
+   },
+   "best_k": 8,
+   "silhouette_shuffled_data": 0.16684595217511514
+  },
+  "weights": {
+   "median_kept": 0.6952624839948783,
+   "worst_5pct_kept": 0.5480153649167734,
+   "single_part": {
+    "amount only": 0.47631241997439183,
+    "history only": 0.46350832266325226,
+    "cadence only": 0.3508322663252241
+   }
+  }
+ },
+ "promo": {
+  "total_revenue": 233081.0,
+  "discounted_revenue": 99411.0,
+  "discounted_share": 0.42650838120653334,
+  "average_order_discounted": 59.27906976744186,
+  "average_order_full_price": 60.130454340980656,
+  "average_order_full_price_men": 59.97846153846154,
+  "discount_cost": {
+   "10%": 11045.666666666666,
+   "20%": 24852.75,
+   "30%": 42604.71428571429
+  },
+  "discount_cost_share_of_gross_profit": {
+   "depth 10%, margin 40%": 0.11311409377645483,
+   "depth 10%, margin 60%": 0.0754093958509699,
+   "depth 20%, margin 40%": 0.24088307559596214,
+   "depth 20%, margin 60%": 0.16058871706397476,
+   "depth 30%, margin 40%": 0.3863522126645248,
+   "depth 30%, margin 60%": 0.2575681417763499
+  }
+ },
+ "geography": {
+  "between_state_variance_amount": 9.497348378831525,
+  "variance_expected_from_chance_amount": 7.26947202431704,
+  "shrunk_range_avg_order": [
+   58.44353117480186,
+   61.50602562040662
+  ],
+  "raw_range_avg_order": [
+   54.17948717948718,
+   67.59722222222223
+  ],
+  "raw_range_men_discounted": [
+   0.45454545454545453,
+   0.75
+  ],
+  "shrunk_range_men_discounted": [
+   0.6323529142927555,
+   0.6323529660992546
+  ],
+  "top_5_states_raw": [
+   "Arizona",
+   "Virginia",
+   "Alaska",
+   "Tennessee",
+   "Michigan"
+  ],
+  "states_outside_chance_range_avg_order": [
+   "Alaska",
+   "Arizona",
+   "Connecticut",
+   "Pennsylvania"
+  ],
+  "states_outside_chance_range_men_discounted": [
+   "Kansas"
+  ],
+  "states_expected_outside_by_luck": 2.5,
+  "customers_per_state": [
+   63,
+   96
+  ]
+ },
+ "ideal_customer": {
+  "customers": 781,
+  "attributes": {
+   "gender": {
+    "p": 0.01867283291770285,
+    "largest_gap_points": 4.470062673983216,
+    "value_with_largest_gap": "Female",
+    "p_adjusted": 0.18672832917702853
+   },
+   "age_band": {
+    "p": 0.6315500121243844,
+    "largest_gap_points": 2.3503051595298583,
+    "value_with_largest_gap": "30-44",
+    "p_adjusted": 0.7171791624996318
+   },
+   "category": {
+    "p": 0.6159147029647378,
+    "largest_gap_points": 2.1322373015087823,
+    "value_with_largest_gap": "Accessories",
+    "p_adjusted": 0.7171791624996318
+   },
+   "payment": {
+    "p": 0.8124122984261984,
+    "largest_gap_points": 1.6901901073877457,
+    "value_with_largest_gap": "Bank Transfer",
+    "p_adjusted": 0.8124122984261983
+   },
+   "shipping": {
+    "p": 0.6454612462496686,
+    "largest_gap_points": 1.6287353665260103,
+    "value_with_largest_gap": "Free Shipping",
+    "p_adjusted": 0.7171791624996318
+   },
+   "subscriber": {
+    "p": 0.1589274927384479,
+    "largest_gap_points": 2.5824538299193955,
+    "value_with_largest_gap": "False",
+    "p_adjusted": 0.5297583091281596
+   },
+   "satisfaction": {
+    "p": 0.6169751807561963,
+    "largest_gap_points": 2.5265821516877063,
+    "value_with_largest_gap": "Satisfied",
+    "p_adjusted": 0.7171791624996318
+   },
+   "region": {
+    "p": 0.3170428752032349,
+    "largest_gap_points": 3.224300772720501,
+    "value_with_largest_gap": "West",
+    "p_adjusted": 0.7171791624996318
+   },
+   "season": {
+    "p": 0.04683954466204201,
+    "largest_gap_points": 4.571091476428596,
+    "value_with_largest_gap": "Winter",
+    "p_adjusted": 0.23419772331021005
+   },
+   "size": {
+    "p": 0.540507616539923,
+    "largest_gap_points": 2.6496968930666998,
+    "value_with_largest_gap": "M",
+    "p_adjusted": 0.7171791624996318
+   }
+  },
+  "numbers": {
+   "age": {
+    "top": 44.50192061459667,
+    "rest": 43.959923052260336
+   },
+   "amount": {
+    "top": 79.32906530089629,
+    "rest": 54.865341455594745
+   },
+   "previous_purchases": {
+    "top": 37.37900128040973,
+    "rest": 22.33985251683232
+   },
+   "orders_a_year": {
+    "top": 30.959026888604352,
+    "rest": 14.093940365501764
+   },
+   "estimated_yearly_spend": {
+    "top": 2341.5441741357236,
+    "rest": 712.7550496954152
+   },
+   "rating": {
+    "top": 3.784605433376455,
+    "rest": 3.741423948220065
+   }
+  },
+  "share_of_revenue": 0.2658131722448419
+ },
+ "sunset": {
+  "segment": "Loyal (38+ previous purchases) and discounted on the latest order",
+  "customers": 442,
+  "share_of_customers": 0.11333333333333333,
+  "revenue": 26537.0,
+  "share_of_revenue": 0.11385312402126299,
+  "share_subscribers": 0.6108597285067874,
+  "avg_order": 60.03846153846154,
+  "avg_order_other_discounted": 59.00728744939271,
+  "avg_orders_a_year": 17.56561085972851,
+  "discount_cost_by_depth": {
+   "10%": 2948.5555555555557,
+   "20%": 6634.25,
+   "30%": 11373.0
+  },
+  "yearly_discount_cost_by_depth": {
+   "10%": 51444.88888888889,
+   "20%": 115751.0,
+   "30%": 198430.2857142857
+  },
+  "break_even_order_loss": {
+   "depth 10%, margin 40%": 0.25,
+   "depth 10%, margin 60%": 0.16666666666666669,
+   "depth 20%, margin 40%": 0.5,
+   "depth 20%, margin 60%": 0.33333333333333337,
+   "depth 30%, margin 40%": 0.7499999999999999,
+   "depth 30%, margin 60%": 0.5
+  },
+  "holdout": {
+   "customers_per_group": 221,
+   "needed_per_group": {
+    "base 50%, drop 5%": 1566,
+    "base 50%, drop 10%": 389,
+    "base 50%, drop 15%": 171,
+    "base 70%, drop 5%": 1378,
+    "base 70%, drop 10%": 358,
+    "base 70%, drop 15%": 164
+   },
+   "smallest_detectable_drop_at_50pct": 0.13499999999999998
+  }
+ }
+}

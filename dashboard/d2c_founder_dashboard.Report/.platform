@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "d2c_founder_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0cde8b9f-065f-5c66-902c-5589a1b8a723"
+  }
+}

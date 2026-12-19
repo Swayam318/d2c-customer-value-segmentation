@@ -1,0 +1,5 @@
+value_tier,customers,revenue,pct_of_revenue,avg_order,avg_previous_purchases,avg_orders_a_year,avg_estimated_yearly_spend,pct_discounted,pct_subscribers,avg_age,pct_satisfied,tier_order,pct_loyal
+Top,781,61956.0,26.6,79.33,37.4,31.0,2342.0,45.1,29.1,44.5,43.9,1,56.5
+High,1169,76660.0,32.9,65.58,29.0,19.9,1170.0,41.0,26.5,44.0,41.7,2,30.8
+Middle,1171,63140.0,27.1,53.92,21.5,13.6,596.0,43.7,26.4,44.0,41.1,3,15.4
+Low,779,31325.0,13.4,40.21,13.7,6.1,202.0,42.9,26.6,43.8,41.5,4,2.2

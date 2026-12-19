@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "p1n",
+  "position": {
+    "x": 16,
+    "y": 610,
+    "z": 0,
+    "height": 90,
+    "width": 1244,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How value is spread. Tiers rank customers by order amount, previous purchases and buying cadence together.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Discount use is about the same in every tier (41% to 45%), so discounts are not concentrated on the best customers.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

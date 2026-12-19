@@ -1,0 +1,37 @@
+attribute,value,top_customers,pct_of_top,pct_of_rest
+age band,45-59,234,30.0,29.1
+age band,30-44,204,26.1,28.5
+age band,18-29,180,23.0,22.4
+age band,60-70,163,20.9,20.0
+category,Clothing,350,44.8,44.5
+category,Accessories,235,30.1,32.2
+category,Footwear,126,16.1,15.2
+category,Outerwear,70,9.0,8.1
+gender,Male,559,71.6,67.1
+gender,Female,222,28.4,32.9
+payment,Credit Card,144,18.4,16.9
+payment,Cash,138,17.7,17.1
+payment,PayPal,132,16.9,17.5
+payment,Debit Card,128,16.4,16.3
+payment,Venmo,127,16.3,16.3
+payment,Bank Transfer,112,14.3,16.0
+region,South,244,31.2,32.9
+region,West,224,28.7,25.5
+region,Midwest,185,23.7,24.1
+region,Northeast,128,16.4,17.5
+satisfaction,Satisfied,343,43.9,41.4
+satisfaction,Neutral,266,34.1,35.9
+satisfaction,Unhappy,164,21.0,21.7
+satisfaction,Unknown,8,1.0,0.9
+season,Winter,223,28.6,24.0
+season,Spring,194,24.8,25.8
+season,Fall,192,24.6,25.1
+season,Summer,172,22.0,25.1
+shipping,Standard,141,18.1,16.4
+shipping,Express,139,17.8,16.3
+shipping,Store Pickup,127,16.3,16.8
+shipping,2-Day Shipping,126,16.1,16.1
+shipping,Free Shipping,125,16.0,17.6
+shipping,Next Day Air,123,15.7,16.8
+subscription,Not subscribed,554,70.9,73.5
+subscription,Subscriber,227,29.1,26.5

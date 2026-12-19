@@ -1,0 +1,84 @@
+table states
+	lineageTag: 31ad8c22-8bb3-5b6d-a26c-8c554d658107
+
+	column state
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 28ec6b80-cd10-5510-bd50-8917bf670fff
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ea7681aa-453c-5712-ad2f-f8fdd27ead19
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 50b80762-783b-5a7e-ac3f-a80c947c3dd8
+		summarizeBy: sum
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_order
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 0363b5b8-e5d5-541e-b09c-12471ab6bcca
+		summarizeBy: average
+		sourceColumn: avg_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_order_after_chance
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: e07b34b6-07ac-508a-9737-88b72caa5897
+		summarizeBy: average
+		sourceColumn: avg_order_after_chance
+
+		annotation SummarizationSetBy = Automatic
+
+	column men_discounted_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: b3575039-5ff3-5621-a2ae-b0123bbcd7ee
+		summarizeBy: average
+		sourceColumn: men_discounted_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column men_discounted_after_chance_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 866c78e7-f2b6-5d5a-84ec-a67855bb04b8
+		summarizeBy: average
+		sourceColumn: men_discounted_after_chance_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column outside_chance_range
+		dataType: string
+		lineageTag: d17e1e07-defe-5370-b675-846180c549dd
+		summarizeBy: none
+		sourceColumn: outside_chance_range
+
+		annotation SummarizationSetBy = Automatic
+
+	partition states = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "states.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"region", type text}, {"customers", Int64.Type}, {"avg_order", type number}, {"avg_order_after_chance", type number}, {"men_discounted_pct", type number}, {"men_discounted_after_chance_pct", type number}, {"outside_chance_range", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

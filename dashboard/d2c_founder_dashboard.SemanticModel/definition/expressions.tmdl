@@ -1,0 +1,5 @@
+expression DataFolder = "C:\path\to\d2c-customer-value-segmentation\results\dashboard\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 73149e9e-84d2-57a8-87b3-70493503bab6
+
+	annotation PBI_ResultType = Text
+

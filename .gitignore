@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+# data is downloaded, not stored here (see README)
+data/
+# Power BI Desktop caches and local settings
+dashboard/**/.pbi/
+*.pbix

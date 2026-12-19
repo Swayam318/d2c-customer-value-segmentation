@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "p3n",
+  "position": {
+    "x": 16,
+    "y": 505,
+    "z": 0,
+    "height": 190,
+    "width": 1244,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Each state has 63 to 96 customers, so averages swing by chance. 4 of 50 states lie outside the 95% chance range for average order (Alaska, Arizona, Connecticut, Pennsylvania), against about 2.5 expected by luck; 1 for discount use. Allowing for chance, state averages shrink to $58-$62.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "No state shows brand pull that chance cannot explain. Treat any state as a test market, not a proven one.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#191919",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

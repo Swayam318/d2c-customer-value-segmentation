@@ -1,0 +1,13 @@
+gender,age_band,subscription,customers,avg_previous_purchases,pct_loyal,avg_orders_a_year
+Male,60-70,Subscriber,208,26.9,24.5,18.5
+Male,60-70,Not subscribed,334,26.5,28.7,15.6
+Male,45-59,Subscriber,324,26.1,26.2,19.7
+Male,18-29,Subscriber,233,26.0,25.3,17.0
+Male,45-59,Not subscribed,441,25.9,26.8,16.9
+Male,30-44,Not subscribed,454,25.7,27.5,18.0
+Male,30-44,Subscriber,288,25.6,26.0,16.4
+Female,18-29,Not subscribed,275,24.9,26.2,17.1
+Female,60-70,Not subscribed,246,24.8,24.4,17.1
+Female,30-44,Not subscribed,350,24.4,24.9,18.2
+Female,45-59,Not subscribed,377,24.4,24.1,17.6
+Male,18-29,Not subscribed,370,23.7,21.4,17.6

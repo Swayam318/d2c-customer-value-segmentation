@@ -1,0 +1,56 @@
+table category_history
+	lineageTag: 9afeeebb-d595-5b06-9fe5-5ea2b6923d89
+
+	column category
+		dataType: string
+		lineageTag: 5abe89da-4522-50ee-96f2-1360edf7f8e1
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column history
+		dataType: string
+		sortByColumn: band_order
+		lineageTag: 0ca1ae5e-e9f5-5f20-8d9b-055e21ace7aa
+		summarizeBy: none
+		sourceColumn: history
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: c739f538-1e84-503a-a1e6-66a2cdcc6b78
+		summarizeBy: sum
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct
+		dataType: double
+		lineageTag: 5595fe7c-5a6c-539c-a01d-85c070936d27
+		summarizeBy: sum
+		sourceColumn: pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column band_order
+		dataType: int64
+		lineageTag: a5135fb6-5187-52b8-8912-417a8a53a3ef
+		summarizeBy: none
+		sourceColumn: band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition category_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "category_history.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"category", type text}, {"history", type text}, {"customers", Int64.Type}, {"pct", type number}, {"band_order", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
